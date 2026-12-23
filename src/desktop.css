@@ -1,0 +1,479 @@
+/* Shared surfaces and alignment rules for the desktop views. */
+:root {
+  --panel-radius: 1rem;
+  --control-radius: .62rem;
+  --gutter: clamp(10px, .8vw, 16px);
+  --inset: clamp(14px, 1.12vw, 24px);
+  --hairline: color-mix(in srgb, var(--text) 13%, transparent);
+  --subtle: color-mix(in srgb, var(--surface) 93%, var(--accent));
+  --well: color-mix(in srgb, var(--bg) 46%, var(--surface));
+  --paper: linear-gradient(122deg,var(--subtle),var(--surface) 56%);
+  --lift: 0 3px 12px rgb(0 0 0 / .065);
+}
+body {
+  background:radial-gradient(ellipse 76vw 55vh at 3% 0%,color-mix(in srgb,var(--accent) 7%,transparent),transparent),var(--bg);
+  background-attachment:fixed;
+}
+html body .app-shell :is(.panel,.page-card,.live-event,.summary-card,.prayer-card,.voluntary-item,.week-day,.next-card,.progress-panel,.clock-card,.sky-panel) {
+  border-radius:var(--panel-radius);
+  border:1px solid var(--hairline);
+  background:var(--paper);
+  box-shadow:var(--lift);
+}
+html body .app-shell :is(.clock-card,.sky-panel) {box-shadow:var(--lift)!important;border-radius:var(--panel-radius)!important}
+html body .app-shell :is(.primary-button,.secondary-button,.back-button,.countdown-card,.square-button:not(.round-check),select,input:not([type=checkbox],[type=radio])) {
+  border-radius:var(--control-radius);
+  font-variant-numeric:tabular-nums;
+}
+body :is(.brand-mark,.brand-name,.countdown-card-value,.progress-title,.live-name,.countdown-large) {
+  text-shadow:none;filter:none;letter-spacing:-.02em;
+}
+html body .topbar .brand-mark {box-shadow:none;filter:none}
+body .brand-copy .brand-name {font-size:clamp(1.06rem,1.55vw,1.56rem)}
+body .topbar #settingsToggle {background:var(--subtle);border:1px solid var(--hairline);box-shadow:none}
+body #locationLabel {box-shadow:none;border-color:var(--hairline);background:var(--surface)}
+body :is(.eyebrow,.live-event-type,.countdown-card-label,.sky-observatory-title,.wx-title) {
+  color:color-mix(in srgb,var(--accent) 80%,var(--text));font-weight:700;
+  font-size:.68rem;line-height:1.35;letter-spacing:.115em;
+}
+body .section-heading {border:0;padding-inline-start:0;gap:var(--gutter);align-items:center}
+body .section-heading>div:first-child {border:0;padding-inline-start:0}
+body .section-heading .eyebrow {color:var(--accent);margin:0 0 .12rem}
+body .section-heading h2 {font-size:1.16rem;font-weight:700;letter-spacing:-.015em}
+body .section-heading .muted {font-size:.76rem}
+html:lang(bn) body :is(.eyebrow,.live-event-type,.brand-name,.live-name,.section-heading h2,.wx-title,.countdown-card-label,.progress-title,.sky-observatory-title) {letter-spacing:normal}
+html:lang(bn) body :is(.eyebrow,.live-event-type,.countdown-card-label) {font-size:.8rem}
+body :is(input,select,button,summary,[tabindex]):focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+body :is(button,summary):not(:disabled) {cursor:pointer}
+body :is(button,summary) {transition:border-color .14s ease,background-color .14s ease,color .14s ease}
+body :is(.countdown-card-value,.countdown-large,.live-time,.sky-pos-line,.wx-tile,.clock-timings,.week-date,.instrument-next) {font-variant-numeric:tabular-nums}
+body :is(.wx-box,.wx-tile,.sky-pos-line,.wx-hour,.sky-zone-chip,.solar-strip>span) {
+  border-radius:.48rem!important;background:var(--well)!important;box-shadow:none!important;
+}
+body :is(.sky-pos-line,.wx-tile,.wx-hour,.solar-strip>span) {border-color:var(--hairline)!important}
+body :is(.wx-tile,.sky-pos-line) {font-weight:500}
+body .sky-pos-line strong {font-variant-numeric:tabular-nums}
+body :is(.sky-pos-line,.wx-tile,.wx-hour):hover {background:var(--subtle)!important}
+body .plate-tip.has-preview {max-width:min(474px,calc(100vw - 16px));background:var(--surface);font-size:13px}
+body .plate-tip-lines span {text-wrap:pretty}
+body .plate-tip-lines b {color:var(--text);font-size:15px;line-height:1.4}
+body .plate-tip-lines b:not(:only-child) {padding-bottom:.32rem;border-bottom:1px solid var(--hairline)}
+body .plate-tip-preview {border-radius:var(--control-radius);box-shadow:inset 0 0 0 1px #ffffff0a}
+body .plate-tip.has-preview .plate-tip-lines {min-width:0}
+@media(max-width:510px),(max-height:430px){body .plate-tip.has-preview{font-size:11px}}
+/* A row shares the natural height of each of its four parts. An ayah is never clipped. */
+#liveEvents.live-events {display:grid;grid-template-columns:minmax(0,1fr);gap:.54rem}
+#liveEvents .event-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:var(--gutter);align-items:stretch}
+#liveEvents .live-event {
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:.74rem;
+  width:100%;min-width:0;max-width:none;min-height:0;padding:var(--inset);align-items:stretch;
+  container-type:normal;position:relative;overflow:visible;align-content:stretch;row-gap:var(--gutter);
+}
+@supports (grid-template-rows:subgrid) {
+  #liveEvents .event-grid>.live-event:not(.other-recovery-card) {grid-row:span 4;grid-template-rows:subgrid}
+  #liveEvents .other-recovery-card {grid-row:span 4}
+}
+#liveEvents .live-event-head {grid-row:1;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:center}
+#liveEvents .live-event-type {display:flex;align-items:center;gap:.45rem}
+#liveEvents .live-event-type::before {content:'';width:.42rem;height:.42rem;background:var(--ring-fard);border-radius:50%}
+#liveEvents .voluntary .live-event-type::before {background:var(--ring-vol)}
+#liveEvents .live-name {font-size:1.36rem;line-height:1.3;overflow-wrap:anywhere;text-align:start}
+#liveEvents .live-time {font-size:.8rem;margin:0}
+#liveEvents .event-countdown,#nextCountdownOpen {
+  min-height:0;height:auto;width:auto;min-width:9.1rem;align-self:center;background:var(--well);box-shadow:none;
+  padding:.56rem .82rem;border:1px solid var(--hairline);gap:.12rem;
+}
+#liveEvents .countdown-card-value,#nextCountdownOpen .countdown-card-value {font-size:1.47rem;color:var(--accent);line-height:1.2}
+#liveEvents .live-event-evidence,body .next-card .next-quote {
+  background:var(--well);border-radius:0 var(--control-radius) var(--control-radius) 0;border:0;
+  border-inline-start:2px solid var(--accent);padding:.65rem .86rem;align-self:stretch;min-width:0;
+}
+#liveEvents .live-event-evidence {grid-row:2;display:grid}
+#liveEvents .live-event-evidence:empty {padding:0;border:0}
+#liveEvents .lead-evidence,body .hero-row .next-card #nextEvidence p.lead-evidence {
+  display:grid;grid-template-rows:auto auto;align-content:end;gap:.18rem;-webkit-line-clamp:unset;overflow:visible;
+  margin:0;font-size:.84rem;line-height:1.48;color:var(--text);font-weight:400;
+}
+#liveEvents .lead-evidence q,#nextEvidence q {min-height:0;text-wrap:pretty;overflow-wrap:anywhere;white-space:normal;align-content:start}
+#liveEvents .lead-evidence cite,#nextEvidence cite {display:block;color:var(--accent);font-size:.74rem;font-weight:600;white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
+#liveEvents .lead-evidence[data-kind=quran] cite,#nextEvidence [data-kind=quran] cite {white-space:nowrap}
+#liveEvents .live-event-tracking {grid-row:3;align-self:start;justify-content:start;min-width:0;padding:0}
+body :is(#liveEvents,#eventCompletionCard,.instrument-now) .prayer-parts {gap:.35rem;justify-content:center;margin:0;align-items:flex-start}
+body :is(#liveEvents,#eventCompletionCard,.instrument-now) .part-tick {gap:.32rem;max-width:8.4rem;flex:0 1 7.25rem;min-width:0;padding:.15rem .05rem}
+body :is(#liveEvents,#eventCompletionCard,.instrument-now) .part-tick i {
+  width:min(100%,2.85rem);height:auto;aspect-ratio:1;min-height:0;margin:0;border-width:2.5px;font-size:1.16rem;
+}
+body :is(#liveEvents,#eventCompletionCard,.instrument-now) .part-tick span {font-weight:500;line-height:1.35;font-size:.76rem;text-wrap:balance}
+#liveEvents .part-tick.is-locked {opacity:.62}
+#liveEvents .vol-block {display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:.36rem .65rem;margin:0}
+#liveEvents .vol-block>.vol-count {font-size:.76rem;line-height:1.4;flex:1 1 12rem;margin:0}
+#liveEvents .vol-block>.prayer-parts {flex:1 0 100%}
+body .custom-total {min-width:0;max-width:100%;margin:0}
+body .custom-total[open] {width:100%;flex-basis:100%}
+body .custom-total summary {color:var(--accent);font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:.32rem;min-height:1.6rem}
+body .custom-total summary:before {content:'+';font-size:1.04rem;line-height:1}
+body .custom-total[open] summary:before {content:'−'}
+body .custom-total .vol-extra {background:var(--well);border-radius:var(--control-radius);padding:.65rem;margin-top:.3rem;display:flex;flex-wrap:wrap;gap:.5rem}
+body .custom-total .vol-extra-field {min-width:0;max-width:100%}
+#liveEvents .live-event-footer {grid-row:4;align-self:end;padding:.7rem 0 0;margin:0;border-top:1px solid var(--hairline);gap:.6rem;display:flex;flex-wrap:wrap;justify-content:flex-end}
+#liveEvents .live-event-footer .square-button {height:auto;min-height:2.34rem;font-size:.82rem;font-weight:650;line-height:1.35;padding:.5rem 1rem}
+#liveEvents .live-event-footer .is-ignore {border:1px solid var(--hairline);background:transparent;color:var(--muted);min-width:5rem}
+#liveEvents .live-event-footer .is-ignore:hover {color:var(--text);background:var(--well)}
+#liveEvents .live-event-footer .is-complete {min-width:9rem}
+#liveEvents .revise-heading {color:var(--accent);text-align:end;max-width:10rem;font-size:.8rem}
+#liveEvents .other-recovery-card>.revise-heading {grid-row:1}
+#liveEvents .other-recovery-card>.live-event-head {grid-row:2}
+#liveEvents .undo-list {display:flex;gap:.4rem;flex-wrap:wrap;padding:0 .75rem .5rem}
+#liveEvents .ignored-event {display:flex;align-items:center;padding:.14rem .22rem .14rem .65rem;background:var(--subtle);border:0;gap:.5rem;font-size:.77rem;flex:none;max-width:100%;border-radius:var(--control-radius)}
+#liveEvents .ignored-event button {padding:.2rem .5rem;min-height:1.5rem;color:var(--accent);border:none;background:transparent}
+@media (max-width: 440px) {
+  #liveEvents .event-countdown {min-width:0;padding:.42rem}
+  #liveEvents .countdown-card-value {font-size:1.1rem}
+  #liveEvents .live-name {font-size:1.05rem}
+  #liveEvents .live-event-footer .square-button {min-width:0;flex:1 1 auto;padding-inline:.48rem}
+}
+/* Dashboard, day review and prayer detail */
+body .home-board .hero-row,body :is(.completion-grid,.voluntary-list,.prayer-grid,.page-cards,.weekly-review) {gap:var(--gutter)}
+body .hero-row :is(.progress-panel,.next-card) {min-width:0;padding:var(--inset);overflow:visible}
+body .hero-row .next-card {display:flex;flex-direction:column;justify-content:center;gap:var(--gutter)}
+body .hero-row .next-card .next-head {align-items:center;gap:var(--gutter);flex-wrap:wrap}
+body .hero-row .next-quote {margin:0;display:grid;min-height:0;align-content:center}
+body .hero-row .next-quote #nextEvidence {background:none;padding:0;border:0}
+body .next-card .next-foot {border-color:var(--hairline)}
+body .progress-panel .progress-head {height:100%;align-items:center}
+body .progress-panel .progress-title {font-size:clamp(1.12rem,1.42vw,1.5rem);line-height:1.25}
+body .home-board .progress-panel #progressStatus {color:var(--text);font-size:.88rem}
+body .home-board .progress-panel .progress-legend {gap:.48rem .8rem;justify-content:space-between;border-color:var(--hairline)}
+body #dailyNote .blessed-actions button {border-radius:var(--control-radius);font-size:.76rem}
+body #dailyNote .blessed-ref {white-space:nowrap}
+body #dailyNote .blessed-tr {text-wrap:pretty}
+body .summary-card .summary-lines,body .instrument-now .summary-lines {margin:.5rem 0 0;padding:0;list-style:none;line-height:1.55}
+body :is(.summary-card,.weekly-record-card) :is(.summary-lines,.weekly-part-line) {color:color-mix(in srgb,var(--text) 75%,var(--muted))}
+body .app-shell :is(.prayer-card,.voluntary-item,.week-day):is(.active,.today) {border-color:var(--accent);background:var(--subtle)}
+body .app-shell :is(.prayer-card,.voluntary-item,.week-day,.summary-card):hover {border-color:color-mix(in srgb,var(--accent) 52%,var(--line))}
+body .app-shell :is(.prayer-card,.voluntary-item).done {border-bottom:2px solid var(--good)}
+body :is(.prayer-card,.voluntary-item) .prayer-name-button {line-height:1.3;text-wrap:balance}
+body :is(.prayer-card,.voluntary-item) :is(.prayer-time,small,.prayer-eta) {font-variant-numeric:tabular-nums}
+body #weeklyReview .week-summary {background:var(--well);border:1px solid var(--hairline);border-radius:var(--panel-radius);padding:.85rem;gap:var(--gutter)}
+body .week-day :is(.week-date,.week-jumuah) {line-height:1.38}
+body :is(.week-day,.weekly-record-card) .week-figure {filter:none}
+body :is(.event-prayer-divider,.event-prayer-card hr) {background:var(--hairline)}
+body #countdownView :is(.countdown-large,.best-count) {font-variant-numeric:tabular-nums;color:var(--accent);letter-spacing:0}
+body #countdownView .countdown-description {text-wrap:balance}
+body :is(.prayer-source-card,.weekly-record-card,.event-timing-card) :is(p,li,blockquote) {line-height:1.6;text-wrap:pretty}
+body :is(.prayer-source-card,.event-timing-card,.weekly-record-card) :is(h2,h3) {margin-block:.32rem .6rem;line-height:1.3}
+body .app-shell :is(.instrument-now,.instrument-next) {min-width:0;border-color:var(--hairline);box-shadow:none}
+body :is(.xp-cell,.xp-wc,.xp-day,.xp-hour,.xp-hr) {border-radius:var(--control-radius);box-shadow:none;border-color:var(--hairline)}
+body #clockHero .clock-timings li {border-radius:.4rem}
+body #clockHero .clock-timings li:not(:last-child) {border-color:var(--hairline)}
+body #astroHero .xp-table li {border-color:var(--hairline)}
+/* A single scroll order keeps the settings index, keyboard and reading order identical. */
+body #settingsView {columns:auto;max-width:78rem;margin-inline:auto}
+body #settingsView .preferences-stack {display:grid;gap:var(--gutter);min-width:0;grid-template-columns:minmax(0,1fr)}
+#settingsView .preferences-stack>.settings-card {margin:0;min-width:0;padding:var(--inset);scroll-margin-top:var(--gutter);outline:none}
+body .app-shell .settings-card::before {display:none}
+body #settingsView .settings-card h2 {font-size:1.18rem;line-height:1.35;margin:.12rem 0 .6rem}
+body #settingsView :is(select,input:not([type=checkbox],[type=radio])) {background-color:var(--well);border-color:var(--hairline);box-shadow:none}
+body #settingsView .check-row {padding-block:.32rem;gap:.62rem;line-height:1.45}
+body #settingsView label:not(.check-row) {color:var(--text);font-weight:600;font-size:.83rem}
+body #settingsView :is(.form-note,.muted) {line-height:1.5}
+body #settingsView :is(.saved-location,.reminder-settings,.pref-panel) {border-color:var(--hairline);border-radius:var(--control-radius)}
+body #settingsView .settings-card select {font-family:var(--app-font);color:var(--text)}
+body #settingsView select :is(option,optgroup) {background:var(--surface);color:var(--text);font-family:var(--app-font)}
+body #settingsView .settings-card input[type=checkbox] {accent-color:var(--accent)}
+body dialog:is(.event-info,.keyboard-help) {background:var(--surface);color:var(--text);box-shadow:0 18px 58px #0003;border:1px solid var(--hairline);border-radius:var(--panel-radius);padding:var(--inset)}
+body dialog::backdrop {background:rgb(5 12 16 / .56)}
+body #portionDialog {width:min(48rem,95vw)}
+body #portionDialog .portion-list {display:grid;gap:.5rem;padding:.2rem}
+body #portionDialog .portion-item {border-radius:var(--control-radius);border:1px solid var(--hairline);background:var(--well);margin:0;list-style:none;min-width:0}
+body #portionDialog .portion-item.is-open {border-color:var(--accent);background:var(--subtle)}
+body #portionDialog .portion-ref {font-weight:600;line-height:1.5}
+body #portionDialog .blessed-tr {line-height:1.8;max-width:66ch;margin-inline:auto;font-size:1rem}
+body #portionDialog .blessed-verse {text-wrap:pretty}
+body #toast {background:var(--surface);border:1px solid var(--hairline);border-radius:var(--control-radius);box-shadow:var(--lift);color:var(--text)}
+@media(max-width:780px) {
+  body .hero-row .next-head {display:flex}
+}
+@media(prefers-reduced-motion:reduce) {
+  body *,body *:before,body *:after {animation-duration:.001ms!important;transition-duration:0s!important;scroll-behavior:auto!important}
+}
+@media(min-width:1200px) {
+  #liveEvents .event-grid[data-size="3"] {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:870px) and (max-width:1760px) {
+  #liveEvents .event-grid[data-size="4"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1199px) {
+  #liveEvents .event-grid[data-size="3"]>.live-event:last-child {grid-column:1/-1}
+}
+#liveEvents .live-event {font-size:1rem}
+#liveEvents .event-grid>.live-event .part-tick.is-locked span {color:var(--muted)}
+#liveEvents .event-grid>.live-event .part-tick.is-locked {opacity:1}
+#liveEvents .event-grid>.live-event .part-tick.is-locked i {opacity:.5}
+body .live-events-section .section-heading::before {display:none}
+body .live-events-section .section-heading::after {display:none}
+body .live-events-section .section-heading {border-left:0!important}
+body #settingsView .preferences-stack>.settings-card:focus-visible {outline:none}
+/* Appearance controls share one saved palette with the instrument renderer. */
+body .section-heading>div:first-child:before {display:none}
+body #liveEvents .live-event {padding-block:clamp(.65rem,1.35vh,1.08rem);row-gap:clamp(.44rem,1vh,.86rem)}
+body #liveEvents .live-event-evidence {padding-block:.46rem}
+body #liveEvents .live-event-footer {padding-top:.44rem}
+body #liveEvents .live-event-identity {gap:.05rem}
+body #liveEvents .live-event-tracking .vol-block {row-gap:.16rem}
+body:has(#settingsView:not([hidden])) #instrumentRow {display:none!important}
+body #settingsView .pref-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:.55rem 1rem}
+body #settingsView .pref-pair>label {margin:.45rem 0 0}
+body #settingsView .pref-pair select {display:block;margin:.22rem 0 0;width:100%;min-width:0;text-overflow:ellipsis}
+body #settingsView .pref-pair .check-row {grid-column:1/-1;margin:.05rem 0}
+#settingsView #themeSchedule:not([hidden]) {padding:.48rem .74rem;color:var(--accent);background:var(--well);border-radius:var(--control-radius)}
+#themePreview {display:grid;gap:.8rem;margin-block:.8rem}
+#themePreview fieldset {padding:0;margin:0;border:none;min-width:0}
+#themePreview legend {color:var(--text);font-weight:650;font-size:.84rem;padding:0;margin-bottom:.34rem}
+.theme-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.48rem}
+.theme-grid button {
+  font:inherit;font-size:.75rem;font-weight:600;line-height:1.25;
+  display:grid;grid-template-rows:auto 1fr;align-items:center;text-align:center;
+  background:var(--well);border:1px solid var(--hairline);border-radius:.66rem;
+  padding:.24rem .24rem .4rem;gap:.3rem;color:var(--text);min-width:0;overflow-wrap:anywhere
+}
+.theme-grid button:is(:hover,[aria-pressed=true]) {background:var(--subtle);border-color:var(--accent)}
+.theme-grid button[aria-pressed=true] {box-shadow:0 0 0 1px var(--accent)}
+.theme-grid .palette-scene {display:block;width:100%;height:auto;max-height:5rem}
+.theme-grid button {position:relative;cursor:pointer}
+.theme-grid [aria-pressed=true]::after {content:'✓';font:700 .78rem system-ui;position:absolute;right:.36rem;top:.36rem;background:var(--accent);color:var(--surface);width:1.26rem;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;box-shadow:0 0 0 2px var(--surface)}
+#settingsView .font-samples>div {min-width:0}
+.font-example {text-align:center;font-size:1.18rem;line-height:1.65;padding:.45rem;background:var(--well);border-radius:.55rem;color:var(--text);margin-top:.4rem}
+@media(max-width:880px){.theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){body #settingsView .pref-pair,.theme-grid{grid-template-columns:minmax(0,1fr)}.theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){
+ body.theme-fade,body.theme-fade :is(.panel,.settings-card,.countdown-card,.sky-panel,.clock-card,.live-event,.week-day,.prayer-card,.voluntary-item,.coord-card,.progress-panel,button,select,input,.theme-grid button){transition:color .38s ease,background-color .38s ease,border-color .38s ease}
+}
+
+/* Edition credit and verse reference have separate rows, even with long names. */
+body #dailyNote .blessed-edition, .portion-body .blessed-edition {
+  grid-column:1/-1;
+  margin:0;
+  font-size:.75rem;
+  font-weight:550;
+  color:var(--muted);
+  line-height:1.6;
+}
+body #dailyNote .blessed-tr[lang=en], .portion-body .blessed-tr[lang=en] {font-family:var(--en-font)}
+
+/* Prayer records and navigation */
+html body #liveEvents .prayer-parts {display:flex;flex-flow:row nowrap;justify-content:center;align-items:flex-start;gap:clamp(.18rem,1vw,.85rem);width:100%;margin:.22rem auto}
+html body #liveEvents .voluntary .prayer-parts {max-width:33rem}
+html body #liveEvents .part-tick {flex:0 1 7.2rem;min-width:0;overflow-wrap:anywhere}
+html body #liveEvents .part-tick i {box-sizing:border-box;max-width:100%}
+html body #liveEvents .live-event-evidence {align-content:end;background:var(--well);border-radius:0 .65rem .65rem 0}
+html body #liveEvents .lead-evidence {align-self:end;align-content:end}
+html body .hero-row .next-quote {flex:0 1 auto!important;align-self:auto!important;min-height:auto!important;padding:.68rem .9rem}
+html body .hero-row .next-card {align-self:stretch;justify-content:space-between}
+html body .hero-row {align-items:stretch}
+html body #liveEvents .undo-list {align-items:center;padding:0;gap:.46rem;font-size:.8rem;color:var(--muted)}
+html body #liveEvents .ignored-event {color:var(--text);border:1px solid var(--hairline);border-radius:2rem}
+html body .app-shell main .back-button {display:inline-flex!important;justify-content:center;align-items:center;gap:.6rem;padding:.58rem 1rem!important;min-height:44px!important;width:auto!important;min-width:9.25rem;font:inherit;font-size:.88rem!important;font-weight:650!important;background:var(--surface);border:1px solid var(--hairline);border-radius:.74rem!important;margin:.55rem 0!important;color:var(--text)}
+html body .app-shell main .back-button:hover {background:var(--subtle);border-color:var(--accent)}
+html body .section-heading .day-switch {display:flex;flex-direction:row!important;align-items:center;justify-content:center;gap:.65rem;font-size:.85rem}
+html body .day-switch button {width:2.25rem;height:2.25rem}
+html body #weeklyReview .week-figure {width:min(83%,8.25rem);height:auto}
+html body #weeklyReview .week-day {padding:.72rem .4rem;gap:.5rem;min-width:0}
+html body #voluntaryList .other-voluntary-card {display:flex!important;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:.6rem}
+html body #voluntaryList .other-voluntary-actions {display:flex;flex-wrap:wrap;gap:.44rem;max-width:100%}
+html body #voluntaryList .other-voluntary-actions button {width:auto!important;height:auto!important;min-height:42px;aspect-ratio:auto!important;padding:.54rem .82rem!important;font-size:.81rem!important;line-height:1.32;border-radius:.68rem}
+body #settingsView .pref-pair .check-row {grid-column:auto;align-self:center;margin-top:1.55rem;justify-self:start}
+body #settingsView #manualField[hidden],body #settingsView #scheduledThemes[hidden]{display:none!important}
+#settingsView .settings-card .appearance {margin-block:.6rem 1rem;border-block:1px solid var(--hairline);padding:.3rem 0 .6rem}
+#settingsView .theme-grid button {font-size:.8rem;padding:.32rem .32rem .52rem;gap:.43rem}
+#settingsView .theme-grid button:hover {outline:1px solid var(--accent);transform:none}
+#settingsView .settings-card :is(input,select,button) {line-height:1.4}
+#settingsView .settings-card :is(select,input[type=text],input[type=number]) {min-height:2.55rem;padding-block:.46rem}
+#settingsView .preferences-stack>.settings-card {border-radius:.95rem;background:var(--surface)}
+#settingsView .settings-card .setting-row {align-items:center;gap:1rem;padding-block:.66rem}
+#settingsView .font-example{font-size:1.05rem;text-wrap:balance}
+#settingsView .settings-card .form-note{font-size:.81rem}
+html body #astroCards .xp-two {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.7rem}
+html body #astroCards .xp-two .fact-list {display:grid;grid-auto-rows:1fr;margin:0}
+html body #astroCards .xp-two li {display:grid;grid-template-columns:1fr 1.2fr;gap:.62rem;align-items:center;padding:.55rem 0;line-height:1.45}
+html body #astroCards .xp-two li span {text-align:right!important}
+html body #astroCards .xp-two li strong {text-align:left!important}
+html body #astroCards .xp-credit {font-size:.7rem;line-height:1.5;max-width:64ch;margin:1rem auto 0;color:var(--muted)}
+html body :is(#astroCards,#timeCards) .page-card {display:flex;flex-direction:column;justify-content:center;padding:var(--inset)}
+html body :is(#astroCards,#timeCards) .astro-prayer-pair {align-items:stretch;gap:.8rem}
+html body :is(#astroCards,#timeCards) .astro-prayer-block button {min-height:42px;padding:.45rem .9rem;font-size:.8rem}
+html body :is(#astroSkyPanel,#clockWeatherSlot) .xp-low :is(.xp-eyebrow,.xp-gl,.xp-tl,.xp-ct,.xp-cr,.xp-wh,.xp-wr,.xp-wl,.xp-wsub,.xp-live,.xp-wt,.xp-credit){font-size:clamp(12px,.73vw,15px)!important;line-height:1.45!important;letter-spacing:normal}
+html body :is(#astroSkyPanel,#clockWeatherSlot) .xp-low :is(.xp-eyebrow,.xp-gl){font-weight:650;letter-spacing:.055em;margin:.7rem 0 .34rem}
+html body :is(#astroSkyPanel,#clockWeatherSlot) .xp-low :is(.xp-tile,.xp-wc,.xp-hero,.xp-cell){background:var(--well);padding:.45rem;border-color:var(--hairline);border-radius:.62rem;min-height:2.6rem}
+html body :is(#astroSkyPanel,#clockWeatherSlot) .xp-low :is(.xp-tv,.xp-cv){font-size:clamp(14px,.84vw,18px)!important}
+body .app-shell :is(.clock-count-big,.countdown-card-value,.instrument-next,.clock-timings) {font-variant-numeric:tabular-nums;transition:none}
+html body #clockHero .clock-status-facts {gap:.48rem}
+html body #clockHero .clock-fact-card {background:var(--well);border-radius:.68rem}
+@media(min-height:901px) and (min-width:1200px){
+  html body #clockHero .clock-fact-card {padding:.48rem .66rem!important}
+}
+html body #clockHero .clock-count-big {font-variant-numeric:tabular-nums;min-width:8ch}
+html body .plate-tip-preview {display:grid;place-items:center;box-sizing:border-box;min-width:72px;border-radius:.78rem!important;border:1px solid var(--hairline);background:#101720;overflow:hidden}
+html body .plate-tip-preview img {object-fit:contain;border-radius:0!important}
+html body :is(.plate-tip,.plate-tip.has-preview){border-radius:.9rem;padding:.8rem;line-height:1.5}
+@media(max-width:600px){
+  html body #liveEvents .part-tick span {font-size:.73rem}
+  html body .section-heading:has(.day-switch){flex-wrap:wrap}
+  body #settingsView .pref-pair .check-row{margin-top:.3rem}
+}
+
+@media (max-height:760px), (max-width:1050px) {
+  html body .app-shell main .back-button{margin:2px 0!important;padding-block:.4rem!important;min-height:36px!important}
+}
+
+.schedule-strip:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.52rem}
+.schedule-strip>div{display:flex;flex-direction:column;gap:.33rem;padding:.65rem .75rem;border-radius:.65rem;border:1px solid var(--hairline);justify-content:space-between;background:var(--well)}
+.schedule-strip span{color:var(--muted);font-size:.79rem;overflow-wrap:anywhere}
+.schedule-strip strong{font-size:.98rem;font-variant-numeric:tabular-nums}
+.upcoming-morning .live-event-tracking{color:var(--accent);font-weight:600}
+.upcoming-morning .live-event-footer{color:var(--muted);font-size:.84rem}
+
+/* Bengali digits vary in width even with tabular-nums. Allow room for
+   six wide digits and both separators without moving the card heading. */
+html:lang(bn) #liveEvents .event-countdown,
+html:lang(bn) #nextCountdownOpen {min-width:9.65rem}
+html:lang(bn) #liveEvents .countdown-card-value,
+html:lang(bn) #nextCountdownOpen .countdown-card-value {
+  width:100%;font-size:min(1.47rem,18cqw);letter-spacing:0
+}
+@media (max-width:440px) {
+  html:lang(bn) #liveEvents .event-countdown {min-width:7.25rem}
+  html:lang(bn) #liveEvents .countdown-card-value {font-size:min(1.1rem,18cqw)}
+}
+
+/* v8. Matching observing and prayer instruments. */
+#astroHero :is(#astroHeroLeft,#astroHeroRight),#clockHero :is(#clockHeroLeft,#clockHeroRight) {
+  box-sizing:border-box;align-self:stretch!important;align-items:stretch!important;
+  padding:clamp(.55rem,1vw,1.05rem)!important;border:1px solid var(--hairline);
+  border-radius:.94rem;background:var(--surface);font-family:var(--app-font);
+  font-size:clamp(13px,.86vw,.94rem)!important;
+}
+#astroHero .xp-table {background:none!important;border:none!important;box-shadow:none!important;padding:0!important}
+#clockHero :is(#clockHeroLeft,#clockHeroRight),#astroHero .xp-table {justify-content:flex-start!important;gap:.38rem!important}
+:is(#clockHero,#astroHero) :is(#clockHeroLeft,#clockHeroRight,.xp-table)>.eyebrow {
+  font:700 1.05rem/1.35 var(--app-font)!important;color:var(--accent);
+  letter-spacing:0!important;text-transform:none!important;text-align:center!important;
+  padding-bottom:.46em;border-bottom:1px solid var(--hairline);margin:0!important;
+}
+#astroHero .xp-table .fact-list {grid-template-rows:repeat(12,1fr);gap:.14rem}
+#astroHero .xp-table li,#clockHero .clock-timings li {grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:.42rem;align-items:center;padding:.2em .48em!important;line-height:1.35!important}
+#astroHero .xp-table li:nth-child(odd),#clockHero .clock-timings li:nth-child(odd):not(.is-now,.is-next){background:var(--well);border-radius:.42rem}
+html #astroHero .xp-table .fact-list li span,html #clockHero ul.clock-timings li span {text-align:left!important}
+html #astroHero .xp-table .fact-list li strong,html #clockHero ul.clock-timings li strong{text-align:right!important;font-variant-numeric:tabular-nums}
+#clockHero .clock-status-facts {display:flex;flex-direction:column;justify-content:space-evenly;flex:1}
+#clockHero .clock-timings {display:grid;flex:1}
+#clockHero .clock-count-big {line-height:1.13;font-size:clamp(1.6rem,2.6vw,3.6rem)}
+#astroView #astroSkyPanel:not([hidden]){display:block!important;padding:var(--inset)!important}
+#astroView .observing h2{font:700 1.07rem/1.4 var(--app-font);color:var(--accent);margin:0 0 .5rem}
+.observing table{border-collapse:collapse;width:100%;font-size:.87rem;font-variant-numeric:tabular-nums}
+.observing th,.observing td{padding:.44rem;text-align:center;border-bottom:1px solid var(--hairline)}
+.observing th:first-child{text-align:left}
+.observing th img{object-fit:contain;width:1.7rem;height:1.7rem;vertical-align:middle;margin-inline-end:.5rem}
+.observing p,#astroCards .map-key{font-size:.82rem;color:var(--muted);margin:.68rem 0}
+#astroView #astroCards .xp-bc {padding:var(--inset);justify-content:flex-start;gap:.6rem}
+#astroView #astroCards .xp-bc>.eyebrow{font-size:.95rem;text-transform:none;letter-spacing:0}
+#astroView #astroCards .observing-times li {display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:.35rem}
+#astroView #astroCards .fact-list li {font-size:.84rem!important;align-items:center}
+#astroView #astroCards .xp-two {align-items:start}
+#astroCards #changePole{margin:auto auto 0;padding:.55rem .95rem;border:1px solid var(--hairline);border-radius:.62rem;background:var(--well);color:var(--accent);font-weight:650}
+@media(max-width:920px){
+  .observing table,.observing td,.observing th,.observing tr {display:block}
+  .observing thead{display:none}
+  .observing tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:.55rem}
+  .observing tr{padding:.4rem;background:var(--well);border-radius:.6rem}
+  .observing td{display:flex;justify-content:space-between;gap:.3rem;text-align:end}
+  .observing td:before{content:attr(data-label);color:var(--muted)}
+}
+@media(max-width:650px){
+  #astroView #astroCards .xp-two{grid-template-columns:1fr}
+}
+html body .plate-tip-preview {position:relative;display:grid;place-content:center;flex:none;width:clamp(86px,8vw,130px);aspect-ratio:1.12;padding:.24rem}
+html body .plate-tip-preview :is(img,canvas){position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;image-rendering:auto}
+html body .plate-tip-preview canvas{inset:8%;width:84%;height:84%}
+html body .plate-tip-preview img+canvas{inset:8% auto auto 50%;height:84%;width:auto;transform:translateX(-50%)}
+html #skySvg .bd image {image-rendering:auto}
+html body :is(#analogSvg,#skySvg) {text-rendering:geometricPrecision;shape-rendering:geometricPrecision;backface-visibility:visible}
+html body :is(#clockPrayerRing,#clockRings,.rc-hand,.now-tip) {filter:none!important}
+html body #countdownView :is(#bestBlock,#eventRakahCard,#eventRakahCard .ref-card){
+  justify-content:flex-start!important;align-items:stretch!important;text-align:left!important;
+  padding:var(--inset)!important;gap:.4rem;min-height:0!important;
+}
+html body #countdownView #eventRakahCard .ref-card {padding:0!important;justify-content:flex-start!important}
+html body #countdownView :is(#bestBlock,#eventRakahCard) :is(h2,p,blockquote,figcaption,.eyebrow){text-align:left!important}
+html body #countdownView #bestBlock :is(#bestNote,#bestLabel){margin:0;line-height:1.5;font-size:1rem}
+html body #countdownView #bestCountdown{font-size:clamp(2rem,4.2vw,4.3rem);line-height:1.25;margin:.35rem 0}
+html body #countdownView #eventRakahCard .ref-quote blockquote {font:550 1.04rem/1.52 var(--app-font);margin-block:0}
+html body #countdownView #eventRakahCard .ref-practical{margin-top:.38rem}
+html body #countdownView #eventCompletionCard .completion-row {display:flex!important;flex-flow:row wrap!important;align-items:end!important;justify-content:flex-start!important;gap:.75rem;width:100%!important}
+html body #countdownView #eventCompletionCard :is(.prayer-parts,.vol-ticks) {
+  display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;align-items:start!important;gap:.7rem!important;margin-inline:0!important;
+}
+html body #countdownView #eventCompletionCard .part-tick{flex:0 1 6.6rem!important;width:auto;min-width:3.25rem}
+html body #countdownView #eventCompletionCard .completion-actions{
+  display:flex!important;flex-wrap:wrap;justify-content:flex-end!important;align-self:end!important;
+  margin:0 0 0 auto!important;width:auto!important;max-width:100%;gap:.48rem;padding-top:.35rem;border:0;
+}
+html body #countdownView #eventCompletionCard .completion-actions button{min-height:2.65rem}
+html body #countdownView #eventTimingCard {display:flex!important;flex-wrap:wrap;justify-content:center!important;align-items:center!important;text-align:center!important;gap:.48rem 1.25rem;padding:.85rem!important}
+html body #countdownView #eventTimingCard>*{text-align:center!important;margin:0!important;flex:0 1 auto}
+#prayerView .phase-times {font-weight:600;text-align:center;color:var(--accent)}
+html body #nextEvidence,html body #nextEvidence :is(.lead-evidence,q,cite){overflow:visible!important;display:block;max-height:none!important;white-space:normal!important;-webkit-line-clamp:unset!important;text-overflow:clip!important}
+html body #nextEvidence cite {margin-top:.38rem}
+#settingsView .active-font {margin-block:.5rem}
+#settingsView .active-font select{width:100%}
+#settingsView .active-font>[hidden],#settingsView #themeSelect[hidden] {display:none!important}
+.weekly-progress-heading,#recordPeriod,.record-stats,.record-paging {display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}
+#recordPeriod :is(select,input,button),.record-paging button {width:auto;max-width:100%;min-height:2.25rem;font:inherit;font-size:.84rem;background:var(--surface);color:var(--text);border:1px solid var(--hairline);border-radius:.58rem;padding:.32rem .7rem}
+#recordPeriod button,.record-paging button{cursor:pointer;font-weight:650}
+#recordPeriod button[hidden]{display:none}
+.record-paging,.record-stats {justify-content:center;gap:1.25rem;padding:.55rem;font-variant-numeric:tabular-nums}
+.record-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.75rem,100%),1fr));gap:.52rem}
+.record-grid .week-day {max-width:14rem;width:100%;justify-self:center}
+
+/* Keep the two side panels level. When the row grows beyond the fold,
+   raise the centre instrument only as far as the available space requires. */
+@media(min-width:1000px){
+  html body :is(#clockHero,#astroHero) > :is(.clock-hero-center,.astro-hero-center){
+    top:min(0px,calc(var(--dial-space,100vh) - 50% - var(--dial) / 2))!important
+  }
+}
+html body #astroCards .xp-two li {line-height:1.32;padding-block:.35rem}
+html body #astroCards .observing-times {flex:1;display:grid;grid-template-rows:repeat(4,1fr);align-items:stretch}
+html body #astroCards .observing-times li {align-content:center}
+html body #astroCards .xp-credit {margin-top:.3rem}
+#eventCompletionCard .event-record-footer{display:flex;align-items:end;flex-wrap:wrap;gap:.5rem;width:100%;margin-top:.48rem}
+#eventCompletionCard .event-record-footer>:first-child{margin:0;align-self:center}
+#eventCompletionCard .completion-row:empty{display:none!important}
+
+/* The footer sits outside the tick row so it can share its baseline with
+   the recorded-parts summary. Give its two actions normal text sizing. */
+html body #countdownView #eventCompletionCard .event-record-footer .completion-actions {
+  flex-flow:row wrap!important;justify-content:flex-end!important;gap:.62rem;
+}
+html body #countdownView #eventCompletionCard .completion-actions button.square-button {
+  width:auto!important;max-width:100%;min-width:min(6.75rem,100%)!important;
+  height:auto!important;min-height:2.7rem;aspect-ratio:auto!important;flex:0 1 auto!important;
+  padding:.58rem 1.12rem!important;border-radius:.7rem;
+  font:650 .91rem/1.33 var(--app-font)!important;overflow-wrap:normal;word-break:normal;
+}
+html body #countdownView #eventCompletionCard .completion-actions .ignore-event {
+  --sq-bg:transparent;--sq-fg:var(--text);border:1px solid color-mix(in srgb,var(--muted) 60%,var(--line));
+}
+html body #countdownView #eventCompletionCard .event-record-footer>:first-child {font-size:.85rem;line-height:1.4}
+#countdownView #eventRakahCard .ref-title {display:none}
+html body #countdownView #eventCompletionCard .event-record-footer>:first-child {flex:1 1 15rem;min-width:0}
+@media(min-width:520px) {
+  html body #countdownView #eventCompletionCard .event-record-footer .completion-actions{
+    flex:0 0 auto!important;flex-flow:row nowrap!important;width:max-content!important
+  }
+}
+@media(min-width:520px) {
+  html body #countdownView #eventCompletionCard .event-record-footer .completion-actions button.square-button {
+    flex:none!important;min-width:6.75rem!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;
+  }
+}

@@ -1,0 +1,31 @@
+Prayer Times v7.0.0 · Qur’an reading
+
+Section (ruku') and juz' boundaries
+  Source: Tanzil Quran Metadata (quran-data.js, version 1.0), https://tanzil.net/res/text/metadata/
+  License: Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/).
+  Copyright (C) 2008-2009 Tanzil.info (now tanzil.net).
+  Used at build time by scripts/build-passages.mjs (copy in scripts/data/)
+  to split the 556 ruku' sections into reading passages (passages.json).
+  Passages never cross a juz' boundary.
+
+Goodword Books
+
+2025 Maulana Wahiduddin Khan and Prof. Farida Khanam
+This translation of the Quran is copyright free
+https://www.cpsglobal.org/sites/default/files/2024-10/English-Quran-with-footnotes_0.pdf
+Source PDF SHA-256 4b5a94bea004da20970f5963d4dd3ff1fc9703b76e683c43c6aa6028315b0662
+
+2023 Waliur Rahman, Chandpuri and the Goodword translation and editorial team
+This translation of the Quran is copyright free
+https://cpsglobal.org/sites/default/files/2023-03/Pavitra-Quran-Bengali.pdf
+Source PDF SHA-256 4bb080ad2778d725e1bf37b100e7ea9d7988ed07b23dd080e082130e05dc2b44
+
+Bengali, first published 2019 and reprinted 2023. Translation and editorial team
+Waliur Rahman, Chandpuri, Md Israfil Islam Nadwi, Maulana Israfil Mondal,
+Mohammed Abdullah, Mustafa Kamal Haider, Subedar Major Mahiuddin Mondal.
+Section subjects are app metadata. Reading progress keeps 2,739 stable passage IDs.
+The Bengali edition uses its own numbered text in surah 1. For 34:40 the incomplete
+repeated lead-in is omitted in favor of the complete printed verse. The malformed
+number delimiters at 4:54 and 6:113 were recognized as verse boundaries.
+
+The extractor separates print notes from verse text. Mixed English spans in the Bengali edition are retained. Normalized spaces, punctuation and legacy conjuncts require editorial review.
