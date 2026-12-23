@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" class="is-booting">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111719">
+  <title>Prayer Times</title>
+  <style>html,body{margin:0;width:100%;height:100%;min-height:100%;background:#111719;color:#f4efe2}html.is-booting,html.is-booting body{overflow:hidden}.app-shell.is-opening{opacity:0;transform:none;transition:none}.app-version-label{position:fixed;z-index:40;right:.7rem;bottom:.36rem;margin:0;padding:0;border:0;background:none;color:#9aa3a8;font-size:.58rem;font-weight:650;line-height:1.15;letter-spacing:.03em;pointer-events:none;user-select:none}</style>
+  <link rel="stylesheet" href="src/styles.css">
+  <link rel="stylesheet" href="src/desktop.css">
+</head>
+<body>
+  <!-- Shared Hillah stripe (red and near-black, diagonal) for the voluntary ring and its ticks. -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><pattern id="hillahStripes" patternUnits="userSpaceOnUse" width="18" height="18" patternTransform="rotate(45)"><rect width="18" height="18" fill="#B3122E"/><rect width="7" height="18" fill="#141414"/></pattern></defs></svg>
+<div class="app-shell is-opening">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" id="brandMark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-linejoin="miter" focusable="false" class="khatam-mark"><circle cx="256.0" cy="256.0" r="236" stroke-width="5"/><circle cx="256.0" cy="256.0" r="223" stroke-width="2"/><path d="M239.03,70.00 L286.88,117.85 L303.85,100.88 L256.00,53.03 Z" fill="currentColor" stroke="none"/><path d="M317.10,148.07 L442.00,272.97 L458.97,256.00 L334.07,131.10 Z" fill="currentColor" stroke="none"/><path d="M442.00,239.03 L394.15,286.88 L411.12,303.85 L458.97,256.00 Z" fill="currentColor" stroke="none"/><path d="M363.93,317.10 L239.03,442.00 L256.00,458.97 L380.90,334.07 Z" fill="currentColor" stroke="none"/><path d="M272.97,442.00 L225.12,394.15 L208.15,411.12 L256.00,458.97 Z" fill="currentColor" stroke="none"/><path d="M194.90,363.93 L70.00,239.03 L53.03,256.00 L177.93,380.90 Z" fill="currentColor" stroke="none"/><path d="M70.00,272.97 L117.85,225.12 L100.88,208.15 L53.03,256.00 Z" fill="currentColor" stroke="none"/><path d="M148.07,194.90 L272.97,70.00 L256.00,53.03 L131.10,177.93 Z" fill="currentColor" stroke="none"/><path d="M375.52,112.48 L375.52,180.15 L399.52,180.15 L399.52,112.48 Z" fill="currentColor" stroke="none"/><path d="M375.52,222.89 L375.52,399.52 L399.52,399.52 L399.52,222.89 Z" fill="currentColor" stroke="none"/><path d="M399.52,375.52 L331.85,375.52 L331.85,399.52 L399.52,399.52 Z" fill="currentColor" stroke="none"/><path d="M289.11,375.52 L112.48,375.52 L112.48,399.52 L289.11,399.52 Z" fill="currentColor" stroke="none"/><path d="M136.48,399.52 L136.48,331.85 L112.48,331.85 L112.48,399.52 Z" fill="currentColor" stroke="none"/><path d="M136.48,289.11 L136.48,112.48 L112.48,112.48 L112.48,289.11 Z" fill="currentColor" stroke="none"/><path d="M112.48,136.48 L180.15,136.48 L180.15,112.48 L112.48,112.48 Z" fill="currentColor" stroke="none"/><path d="M222.89,136.48 L399.52,136.48 L399.52,112.48 L222.89,112.48 Z" fill="currentColor" stroke="none"/><path d="M269.01,224.59 L287.41,242.99 L287.41,269.01 L269.01,287.41 L242.99,287.41 L224.59,269.01 L224.59,242.99 L242.99,224.59 Z" stroke-width="3"/><circle cx="256.0" cy="256.0" r="9" fill="currentColor" stroke="none"/></svg></div>
+      <div class="brand-copy">
+        <div class="brand-name">Prayer Times</div>
+      </div>
+    </div>
+    <div class="topbar-astro" id="topbarAstro"></div>
+    <div class="topbar-clock" id="topbarClock"></div>
+    <button class="icon-button settings-crown" id="settingsToggle" type="button" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <button class="coord-card" id="locationLabel" type="button" aria-live="polite">coordinates: (—, —)</button>
+  </header>
+  <div class="instrument-row" id="instrumentRow">
+  <section class="sky-panel astro-card" id="skyPanel" role="group" aria-label="" hidden data-mode="day">
+    <div class="astro-top"><span class="sky-observatory-title" id="skyHeading">SUN</span><span class="sky-observatory-note" id="skySunNote"></span><span class="sky-observatory-position" id="skyPosition"></span></div>
+    <div class="sky-stage astro-stage" id="astroStage" tabindex="0" role="group" aria-label="Astrolabe: drag to rotate, hold Shift for fine adjustment, arrow keys and mouse wheel for small steps, double-click to reset">
+    <div class="astro-flip" id="astroFlip">
+    <svg class="sky-svg astro-svg sky-plate-svg" id="skySvg" focusable="false" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+      <g id="avMirror">
+      <g id="avBody">
+        <g id="skyPlateArt"></g>
+      </g>
+      </g>
+    </svg>
+    </div>
+    </div>
+    <div class="astro-tools astro-pill" id="astroTools" role="group" aria-label="Astrolabe controls">
+      <button class="astro-tool astro-pill-btn astro-rotate-btn" id="astroRotateBtn" type="button" aria-pressed="false" title="Rotate the astrolabe" aria-label="Rotate the astrolabe"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><polyline points="21 3 21 9 15 9"/></svg><span class="astro-tool-lbl" id="astroRotateLbl">Rotate</span></button>
+      <button class="astro-tool astro-pill-btn astro-flip-btn" id="astroFlipBtn" type="button" aria-pressed="false" title="Flip the astrolabe" aria-label="Flip the astrolabe"><svg class="pill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2v3m0 5v4m0 5v3M9 5 2 18h7ZM15 5l7 13h-7Z"/></svg><span class="astro-tool-lbl" id="astroFlipLbl">Flip</span></button>
+    </div>
+    <div class="astro-foot"><span class="sky-observatory-title" id="skyMoonHeading">MOON</span><span class="sky-observatory-note" id="skyMoonNote"></span><span class="sky-observatory-position" id="skyMoonFacts"></span></div>
+    <div class="astro-zones sky-observatory-footer" id="skyObservatoryFooter"></div>
+  </section>
+  <article class="clock-card clockweather-card" id="clockCard">
+    <button class="analog-clock ring-clock" id="analogClockButton" type="button" aria-label="Open the expanded clock and weather page">
+      <svg class="analog-svg ring-clock-svg" id="analogSvg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+        <defs id="clockDefs"></defs>
+        <g id="clockDial"></g>
+        <g id="clockPrayerRing"></g>
+        <g id="clockRings"></g>
+        <g id="clockCentre"></g>
+      </svg>
+    </button>
+    <div class="clock-readout">
+      <div class="clock-card-kicker"><span class="eyebrow">LOCAL TIME</span></div>
+      <time id="liveClock" tabindex="0" role="button">00:00:00</time>
+      <div class="clock-date">
+        <div class="clock-date-greg" id="dateLabel">—</div>
+        <div class="clock-date-hijri hijri-date-label" id="hijriDateLabel">—</div>
+        <div class="clock-date-note" id="hijriSourceLabel" hidden></div>
+      </div>
+    </div>
+    <div class="solar-strip" id="solarStrip" hidden></div>
+    <section class="weather-pane" id="weatherPane" aria-live="polite"></section>
+  </article>
+  </div>
+
+  <dialog id="keyboardHelp" class="keyboard-help" aria-labelledby="keyboardHelpTitle">
+    <div class="keyboard-help-head"><h2 id="keyboardHelpTitle">Keyboard shortcuts</h2><button id="closeKeyboardHelp" class="icon-button" type="button" aria-label="Close shortcuts">×</button></div>
+    <dl>
+      <div><dt>F11</dt><dd>Toggle fullscreen</dd></div>
+      <div><dt>Esc</dt><dd>Exit fullscreen, go back, or close this panel</dd></div>
+      <div><dt>Home</dt><dd>Return to the top of the home page</dd></div>
+      <div><dt>Page Up</dt><dd>Scroll up one screen</dd></div>
+      <div><dt>Page Down</dt><dd>Scroll down one screen</dd></div>
+      <div><dt>End</dt><dd>Go to the bottom of the page</dd></div>
+      <div><dt>?</dt><dd>Show or hide these shortcuts</dd></div>
+      <div><dt>← →</dt><dd>Previous or next item in a focused card</dd></div>
+      <div><dt>Tab</dt><dd>Move between controls</dd></div>
+      <div><dt>Enter / Space</dt><dd>Activate the focused button or tick circle</dd></div>
+    </dl>
+  </dialog>
+  <main id="homeView">
+    <div class="home-board">
+    <section class="board-panel section-block live-events-section">
+      <div class="section-heading"><div><div class="eyebrow">AVAILABLE RIGHT NOW</div><h2 id="liveHeading">Prayer events</h2></div><span class="muted">Mark a prayer after its time begins</span></div>
+      <div id="liveEvents" class="live-events"></div>
+    </section>
+
+    <div class="hero-row">
+    <article class="board-panel next-card">
+      <div class="next-head">
+        <div class="next-identity">
+          <div class="eyebrow" id="nextEyebrow">NEXT EVENT</div>
+          <button class="next-name prayer-name-button" id="nextName" type="button">Fajr</button>
+          <div class="next-meta" id="nextMeta">Prayer times are calculated on this device</div>
+        </div>
+        <button class="next-count next-count-button countdown-card" id="nextCountdownOpen" type="button" aria-label="Open prayer countdown"><span class="countdown-card-label" id="nextCountLabel">BEGINS IN</span><strong class="countdown-card-value" id="nextCountValue">—</strong></button>
+      </div>
+      <div class="next-quote"><div class="lead-evidence" id="nextEvidence"></div></div>
+
+      <div class="next-foot"><span class="status-dot"></span><span id="currentMeta">Local timetable · Hanafi Asr</span></div>
+    </article>
+
+    <article class="board-panel progress-panel">
+      <div class="progress-head">
+        <div class="progress-visual" id="progressVisual" role="img" aria-label="Prayer completion progress">
+          <div class="progress-figure" id="progressFigure"></div>
+          <span class="progress-core-label" id="progressCore">0/5</span>
+        </div>
+        <div class="progress-copy">
+          <div class="eyebrow">TODAY'S PROGRESS</div>
+          <div class="progress-title" id="progressTitle">Keep going</div>
+          <p class="progress-status" id="progressStatus" aria-live="polite"></p>
+          <div class="progress-legend"><span><i class="legend-dot fard" aria-hidden="true"></i> Fard</span><span><i class="legend-dot sunnah" aria-hidden="true"></i> Sunnah</span><span><i class="legend-dot nafl" aria-hidden="true"></i> Nafl</span><span data-bn="ঐচ্ছিক"><i class="legend-dot voluntary" aria-hidden="true"></i> Voluntary</span><span id="legendSeasonal" hidden><i class="legend-dot seasonal" aria-hidden="true"></i> Date-specific</span></div>
+          <div class="reward-line" id="voluntaryReward" role="status" aria-live="polite" hidden></div>
+          <div class="daily-note" id="dailyNote"></div>
+          <div class="progress-caption" id="progressCaption">Complete the five obligatory prayers to earn your daily achievement.</div>
+        </div>
+      </div>
+    </article>
+    </div>
+
+    </div>
+
+    <div id="occasionBanner" class="occasion-banner" hidden></div>
+    <div id="eclipseCard" class="occasion-banner eclipse-card" hidden></div>
+
+    <section class="section-block">
+      <div class="section-heading"><div><div class="eyebrow">THE FIVE OBLIGATORY PRAYERS</div><h2>Daily prayers</h2></div><div class="day-switch"><button id="prevDay" type="button" aria-label="Previous day">‹</button><span id="selectedDay">Today</span><button id="nextDay" type="button" aria-label="Next day">›</button></div></div>
+      <div class="prayer-grid" id="prayerGrid"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><div><div class="eyebrow">ADDITIONAL WORSHIP</div><h2>Voluntary prayers</h2></div><span class="muted" id="voluntaryCount">—</span></div>
+      <div id="voluntaryList" class="voluntary-list"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading weekly-progress-heading"><h2 id="recordTitle">Prayer Record</h2><button class="secondary-button history-button" id="openPrayerHistory" type="button"><svg class="history-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.2M11 14h2.2M14 14h2.2M8 17.2h2.2M11 17.2h2.2"/></svg><span>Prayer History</span></button></div>
+      <div id="weeklyReview" class="weekly-review"></div>
+    </section>
+
+    <footer class="app-footer"><span>Calculated on this device · Prayer records stay on this device</span></footer>
+  </main>
+
+  <main id="countdownView" hidden>
+    <button class="back-button countdown-back" id="countdownBack" type="button"><span aria-hidden="true">←</span> Back to prayers</button>
+    <div class="page-cards">
+      <section class="page-card countdown-focus panel" id="eventHero">
+        <div class="cf-left"><div class="eyebrow" id="countdownEyebrow">PRAYER COUNTDOWN</div>
+        <h1 id="countdownTitle">Fajr</h1></div>
+        <div class="cf-centre"><div class="countdown-large" id="countdownLarge">00:00:00</div>
+        <div class="countdown-description" id="countdownDescription">Time until the next prayer</div></div>
+        <div class="countdown-start" id="countdownStart">—</div>
+      </section>
+      <section class="page-card panel" id="bestBlock" hidden>
+        <p class="pref-status-label" id="bestLabel">Preferred time begins in:</p>
+        <div class="best-count" id="bestCountdown">—</div>
+        <p id="bestNote"></p>
+      </section>
+      <section class="page-card panel event-prayer-card" id="eventPrayerCard">
+        <div id="eventRakahCard"></div>
+        <div class="event-prayer-divider" aria-hidden="true"></div>
+        <div id="eventCompletionCard"></div>
+      </section>
+      <section class="page-card panel event-timing-card" id="eventTimingCard"></section>
+    </div>
+  </main>
+
+  <main id="timeView" class="clock-page" hidden>
+    <button class="back-button" id="timeBack" type="button"><span aria-hidden="true">←</span> Back to prayers</button>
+    <section class="clock-hero panel" id="clockHero">
+      <div class="clock-hero-info" id="clockHeroLeft"></div>
+      <div class="clock-hero-center">
+        <div class="clock-big-slot" id="clockBigSlot"></div>
+        <div class="clock-hero-count" id="clockHeroCount"></div>
+      </div>
+      <div class="clock-hero-info" id="clockHeroRight"></div>
+    </section>
+    <section class="clock-weather-slot panel" id="clockWeatherSlot" aria-label="Weather"></section>
+    <div class="page-cards clock-page-cards" id="timeCards"></div>
+  </main>
+
+  <main id="astroView" class="astro-page" hidden>
+    <button class="back-button" id="astroBack" type="button"><span aria-hidden="true">←</span> Back to prayers</button>
+    <p class="sr-only" id="astroHelp">Turn on Rotate, then drag the astrolabe. Flip: Mirror left to right.</p>
+    <section class="astro-hero panel" id="astroHero">
+      <div class="astro-hero-info" id="astroHeroLeft"></div>
+      <div class="astro-hero-center"><div class="astro-big-slot" id="astroBigSlot"></div></div>
+      <div class="astro-hero-info" id="astroHeroRight"></div>
+    </section>
+    <section class="astro-sky-panel panel" id="astroSkyPanel" aria-label="Sky"></section>
+    <div class="page-cards astro-page-cards" id="astroCards"></div>
+  </main>
+
+  <main id="weeklyDayView" hidden>
+    <button class="back-button" id="weeklyDayBack" type="button"><span aria-hidden="true">←</span> Back to prayers</button>
+    <div class="weekly-day-heading"><div class="eyebrow">DAILY RECORD</div><h1 id="weeklyDayTitle">Prayer record</h1></div>
+    <div class="page-cards" id="weeklyDayCards"></div>
+  </main>
+
+  <main id="historyView" class="history-page" hidden>
+    <button class="back-button" id="historyBack" type="button"><span aria-hidden="true">←</span> Back to prayers</button>
+    <div class="history-heading">
+      <div class="history-heading-text"><div class="eyebrow" id="historyEyebrow">PRAYER RECORD</div><h1 id="historyTitle">Prayer History</h1><p class="muted" id="historySubtitle"></p></div>
+      <div class="history-views" id="historyViews" role="tablist" aria-label="Calendar views"></div>
+    </div>
+    <section class="history-card panel">
+      <div class="history-toolbar">
+        <div class="history-nav">
+          <button class="secondary-button" id="historyPrev" type="button" aria-label="Previous">‹</button>
+          <button class="secondary-button" id="historyToday" type="button">Today</button>
+          <button class="secondary-button" id="historyNext" type="button" aria-label="Next">›</button>
+        </div>
+        <div class="history-period" id="historyPeriod" aria-live="polite"></div>
+        <div class="history-tools">
+          <div class="history-filters" id="historyFilters" role="group" aria-label="Show layers"></div>
+          <label class="history-pick"><span id="historyPickLabel">Date</span><input type="date" id="historyPick" aria-label="Choose a date"></label>
+        </div>
+      </div>
+      <div class="history-stats" id="historyStats"></div>
+      <div class="history-body" id="historyBody"></div>
+    </section>
+  </main>
+
+  <main id="prayerView" class="prayer-page" hidden>
+    <button class="back-button" id="prayerBack" type="button"><span aria-hidden="true">←</span> Back to prayers</button>
+    <div class="weekly-day-heading"><div class="eyebrow">PRAYER</div><h1 id="prayerViewTitle">Prayer</h1></div>
+    <div class="page-cards prayer-page-cards" id="prayerViewBody"></div>
+  </main>
+
+  <main id="settingsView" hidden>
+    <div class="settings-title"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p class="muted">Your configuration is saved locally on this device.</p></div></div>
+    <div class="preferences-stack">
+    <section class="settings-card panel location-settings">
+      <div class="settings-card-head"><div><div class="eyebrow">LOCATION</div><h2>Location</h2></div><span class="local-badge"><i></i> On-device</span></div>
+      <p class="muted">Use a Google Maps share link, enter a city and country, or enter coordinates manually. No login or automatic location detection is used.</p>
+      <label for="mapsLink">Google Maps sharing link</label>
+      <div class="inline-input"><input id="mapsLink" type="url" spellcheck="false" placeholder="https://maps.app.goo.gl/…"><button class="primary-button" id="parseMapLink" type="button">Use link</button></div>
+      <div class="form-note" id="mapLinkNote">Expanded Google Maps links containing coordinates are read offline. Shortened share links cannot be expanded offline; copy the coordinates from Maps or enter them below. Location data is stored only on this device.</div>
+      <div class="coordinate-grid"><div><label for="latitude">Latitude</label><input id="latitude" type="number" step="any" min="-90" max="90" placeholder="e.g. 23.8103"></div><div><label for="longitude">Longitude</label><input id="longitude" type="number" step="any" min="-180" max="180" placeholder="e.g. 90.4125"></div></div>
+      <div class="city-country-grid"><div><label for="cityName">City</label><input id="cityName" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Dhaka"></div><div><label for="countryName">Country</label><input id="countryName" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Bangladesh"></div></div>
+      <div id="placeSearchResults" class="place-search-results" hidden></div>
+      <p class="form-note" id="placeSearchNote">City and country are looked up offline from the bundled gazetteer and fill the coordinates and time zone.</p>
+      <div class="location-save-row"><button class="primary-button" id="saveLocation" type="button">Save location</button><span class="form-note" id="locationStatus" role="status"></span></div>
+      <div class="saved-location"><span class="saved-location-icon">⌖</span><div><small>Currently saved location</small><strong id="savedLocationText">Location not configured</strong><span id="savedCoordinates">—</span></div></div>
+    </section>
+
+    <section class="settings-card panel"><div class="calculation-profile is-open"><div class="settings-card-head"><div><div class="eyebrow">PRAYER CALCULATION</div><h2>Prayer calculation</h2></div><span class="profile-summary" id="profileSummary"></span></div><div class="profile-controls"><label for="methodSelect">Calculation method</label><select id="methodSelect"></select><label for="schoolSelect">School (Asr method)</label><select id="schoolSelect"></select><label for="highLatSelect">High-latitude rule</label><select id="highLatSelect"></select><p class="form-note" id="profileNote"></p></div><div class="setting-row"><div><strong>Time zone</strong><small id="timezoneLabel">Local time</small></div><span class="pill">IANA</span></div><div class="setting-row"><div><strong>Zawal exclusion</strong><small>Solar disc crossing the meridian</small></div><span class="pill">☉</span></div><div class="setting-row interval-readout"><div><strong>Today's prohibited intervals</strong><small id="settingsIntervals">—</small></div></div><p class="form-note">Prayer times use the saved location’s time zone. Solar estimates use 4° after sunrise, the Sun’s passage across the meridian and 3° before sunset. These angles are conventions. Missing polar rise or set uses 48.5° in the same hemisphere for the timetable.</p></div></section>
+
+    <section class="settings-card panel" id="settingsAppearance"><div class="settings-card-head"><div><div class="eyebrow">APPEARANCE</div><h2>Appearance</h2></div><span class="pill">20 themes</span></div>
+      <p class="muted">Theme transitions stay on. Compact desktop mode makes the cards and figures smaller.</p>
+      <div class="appearance" data-i18n-lock>
+        <select hidden id="themeSelect" aria-label="Theme"></select>
+        <div id="themePreview"></div>
+      </div>
+      <label class="check-row"><input type="checkbox" id="compactToggle"> Compact desktop mode</label>
+      <label for="clockFormatSelect">Clock format</label><select id="clockFormatSelect"><option value="24h">24-hour (17:05)</option><option value="12h">12-hour (5:05 PM)</option></select>
+      <label for="tempUnitSelect">Temperature</label><select id="tempUnitSelect"><option value="c">Celsius (°C)</option><option value="f">Fahrenheit (°F)</option></select></section>
+
+    <section class="settings-card panel" id="settingsLanguage"><div class="eyebrow">LANGUAGE AND FONTS</div><h2>Language and fonts</h2>
+      <p class="muted">English and Bangla each keep their own font choice.</p>
+      <label for="languageSelect">Language</label><select id="languageSelect"><option value="en">English</option><option value="bn">Bangla</option></select>
+      <div class="active-font" data-i18n-lock>
+        <div><label for="enFontSelect">English font</label><select id="enFontSelect"></select></div>
+        <div><label for="uiFontSelect">Bangla font</label><select id="uiFontSelect"></select></div>
+      </div></section>
+
+    <section class="settings-card panel" id="settingsSound"><div class="eyebrow">SOUND AND COMPLETION FEEDBACK</div><h2>Sound and completion feedback</h2>
+      <label class="check-row"><input type="checkbox" id="soundToggle" checked> Play a short tick sound when a prayer is marked complete</label>
+      <label class="check-row"><input type="checkbox" id="tickSoundToggle" checked> Tick sound</label>
+      <label for="tickStyleSelect">Tick style</label><select id="tickStyleSelect"><option value="wooden">Wooden</option><option value="soft">Soft</option><option value="crystal">Crystal</option></select></section>
+
+    <section class="settings-card panel"><div class="eyebrow">TIME ADJUSTMENTS</div><h2>Time adjustments</h2><p class="muted">Optional minute offsets are applied after the calculation. Use these only when you have a trusted local timetable to compare against.</p><div class="adjustment-grid" id="adjustmentGrid"></div><div class="hijri-adjust-row" id="hijriAdjustRow"><label for="hijriAdjustSelect" id="hijriAdjustLabel">Hijri date adjustment</label><select id="hijriAdjustSelect"></select><p class="form-note" id="hijriAdjustNote">Moves every Hijri date in the app by whole days to match your local moon sighting. Prayer times do not change.</p></div></section>
+
+    <section class="settings-card panel"><div class="eyebrow">WINDOWS AND REMINDERS</div><h2>Windows and reminders</h2><label class="check-row"><input type="checkbox" id="startupToggle"> Start Prayer Times when Windows starts</label><p class="form-note">When enabled, Prayer Times starts quietly in the system tray. This setting is optional and stays off until you enable it.</p><label class="check-row"><input type="checkbox" id="notificationsToggle"> Enable Windows prayer notifications</label><p class="form-note">Windows notification permission is requested only when you enable reminders. Prayer calculations and tracking work without it.</p><div class="test-notification"><button class="secondary-button" id="testNotification" type="button">Send test notification</button><p class="form-note">Shows a real Windows notification now, with the reason if Windows refuses it.</p><pre class="notification-status" id="notificationStatus" role="status" aria-live="polite"></pre></div><div class="reminder-settings"><h3>Remind me before a prayer period ends</h3><p class="form-note">Enter any whole number of minutes from 0 to 180. 0 turns that reminder off.</p><div id="eventReminderSettings" class="event-reminder-settings"></div></div><div class="reminder-settings pre-reminder-settings"><h3>Remind me before a prayer begins</h3><p class="form-note">Enter any whole number of minutes from 0 to 180. 0 turns that reminder off. Voluntary prayers appear here when they have their own start time. Sunnah Rawatib does not, because it is prayed with the five prayers.</p><div id="preReminderSettings" class="event-reminder-settings"></div></div>
+<div class="reminder-settings pref-reminders" id="prefReminders"><h3>Preferred prayer time reminders</h3><p class="form-note">For prayers that have a preferred time inside their window. Times come from your calculation profile; each reminder has its own switch and its own tab. Enter any whole number of minutes from 0 to 180 for each prayer. 0 turns that reminder off.</p>
+<div class="pref-tabs" role="tablist" aria-label="Preferred prayer time reminders"><button class="pref-tab is-active" id="prefTabBegin" type="button" role="tab" aria-selected="true" aria-controls="prefPanelBegin" data-pref-tab="begin">Before preferred time begins</button><button class="pref-tab" id="prefTabEnd" type="button" role="tab" aria-selected="false" aria-controls="prefPanelEnd" data-pref-tab="end" tabindex="-1">Before preferred time ends</button></div>
+<div class="pref-panel" id="prefPanelBegin" role="tabpanel" aria-labelledby="prefTabBegin"><label class="check-row"><input type="checkbox" id="prefEnableBegin" data-pref-enable="begin"> Remind me before the preferred time begins</label><div id="prefRowsBegin" class="event-reminder-settings"></div></div>
+<div class="pref-panel" id="prefPanelEnd" role="tabpanel" aria-labelledby="prefTabEnd" hidden><label class="check-row"><input type="checkbox" id="prefEnableEnd" data-pref-enable="end"> Remind me before the preferred time ends</label><div id="prefRowsEnd" class="event-reminder-settings"></div></div>
+</div></section>
+
+    <section class="settings-card panel"><div class="eyebrow">REWARD MESSAGES</div><h2>Reward messages</h2><label class="check-row"><input type="checkbox" id="showRewardText" checked> Show reward text</label><p class="form-note" id="showRewardTextNote">When this is on, a short line written from the prayer you just completed appears after you click Mark Complete. The Blessed Reminder is unchanged.</p><label for="voluntarySeconds">Reward seconds</label><input id="voluntarySeconds" type="number" min="1" max="120" step="1" value="8" aria-describedby="voluntarySecondsNote"><p class="form-note" id="voluntarySecondsNote">How long the reward line stays after Mark Complete. Whole seconds from 1 to 120.</p></section>
+    <section class="settings-card panel"><div class="eyebrow">PRAYER RECOVERY</div><h2>Prayer recovery</h2><p class="muted">Only for a prayer you performed and forgot to record. It is not a missed-prayer tool. The Fard prayer just before it must already be recorded. Press and hold for three seconds, then confirm.</p><button class="secondary-button" id="recoveryHold" type="button">Hold to recover a record</button><p class="form-note" id="recoveryStatus"></p><div id="recoveryPanel" hidden><label for="recoverySelect">Locked prayer</label><select id="recoverySelect"></select><label class="check-row"><input type="checkbox" id="recoveryConfirm"> I performed this prayer but forgot to record it.</label><button class="primary-button" id="recoverySave" type="button">Record it</button></div></section>
+    <section class="settings-card panel"><div class="eyebrow">BACKUP AND RESET</div><h2>Backup and reset</h2><p class="muted">Prayer history, preferences, themes and location stay in this application's local profile. Nothing is uploaded or synchronised.</p><div class="data-actions"><button class="secondary-button" id="exportData" type="button">Export backup</button><label class="secondary-button" for="importFile">Choose backup</label><input id="importFile" type="file" accept="application/json,.json,.gz,application/gzip" hidden><button class="secondary-button" id="replaceBackup" type="button">Replace</button><button class="secondary-button" id="mergeBackup" type="button">Merge</button><button class="danger-button" id="resetData" type="button">Reset local data</button></div><p class="form-note" id="backupStatus"></p></section>
+    <section class="settings-card panel" id="blessedSettings"><div class="eyebrow">QUR’AN READING</div><h2>Qur’an reading</h2><p class="blessed-month" id="blessedMonthLine"></p><label class="check-row"><input type="checkbox" id="blessedProgressToggle" checked> Show the reading progress line under the reminder</label><p class="form-note">The whole Qur’an is read once each Hijri year: its 2,739 passages in mushaf order, about 7–8 a day, from 1 Muharram to the last day of Dhul Hijjah. A passage counts as read only when you mark it. The reading day changes at midnight in the time zone of your saved location.</p></section>
+    <section class="settings-card panel" id="aboutSources"><div class="eyebrow">SOURCES AND LICENCES</div><h2>Sources and licences</h2><p class="muted">Goodword Books • English 2025 by Maulana Wahiduddin Khan and Prof. Farida Khanam. Bengali 2023 reprint by Waliur Rahman, Chandpuri and team. Both translations are copyright free and stored offline. Its passages follow the 556 ruku’ sections and the juz’ boundaries of the Tanzil Quran Metadata (CC BY 3.0, tanzil.net). The English fonts (Inter, Manrope, Outfit, Plus Jakarta Sans, Fraunces, Space Grotesk, Nunito, Source Sans 3, IBM Plex Sans, Lora) and Hind Siliguri, Noto Sans Bengali, Noto Serif Bengali, Anek Bangla and Tiro Bangla are under the SIL Open Font License. Kalpurush, SolaimanLipi and Bornomala are OFL; Siyam Rupali and AdorshoLipi are GNU GPL. Li Ador Noirrit is not bundled because its licence forbids redistribution. The Hijri date and the sun and moon positions are worked out on this device with moon-sighting by Aric Camarata (MIT licence) and NASA JPL’s DE442S ephemeris, which is stored in the app; the time zone of the saved location is looked up offline with tz-lookup (CC0). Beyond the polar circles (latitude above 66.56° N or S), where some days have no sunset, the Hijri date is not predicted from the crescent: the Umm al-Qura calendar is used, without the “Predicted by crescent visibility” label. Full notices are in the LICENSES file.</p><p class="muted" id="aboutGeonames">Town and city names: GeoNames (geonames.org), the cities1000 list (places with about 1,000 people or more, plus capitals), licensed under CC BY 4.0. A trimmed copy is stored in the app; the nearest town to the saved coordinates is looked up on this device, never online.</p></section>
+
+    </div>
+  </main>
+
+  <dialog id="eventInfo" class="event-info" aria-labelledby="eventInfoTitle">
+    <div class="event-info-head"><h2 id="eventInfoTitle">Prayer</h2><button id="eventInfoClose" class="icon-button" type="button" aria-label="Close prayer information">×</button></div>
+    <div id="eventInfoBody"></div>
+  </dialog>
+  <dialog id="portionDialog" class="event-info portion-dialog" aria-labelledby="portionTitle">
+    <div class="event-info-head"><h2 id="portionTitle">Today's portion</h2><button id="portionClose" class="icon-button" type="button" aria-label="Close">×</button></div>
+    <p class="muted portion-summary" id="portionSummary"></p>
+    <div class="portion-nav" id="portionNav" hidden></div>
+    <ol id="portionList" class="portion-list"></ol>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <small class="copyright-signature copyright-corner" id="copyrightMark">© 2026–2027 Salman Reza Amit</small>
+</div>
+<small class="app-version-label" id="appVersionLabel">v8.1.0</small>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+Prayer Times v8.1.0 — third-party texts and fonts
+=================================================
+
+This file summarises the bundled works. Full licence texts sit next to the
+files they cover.
+
+Qur'an (src/quran/)
+-------------------
+- Section (ruku') and juz' boundaries: Tanzil Quran Metadata,
+  https://tanzil.net. Licence: Creative Commons Attribution 3.0 (CC BY 3.0).
+  Attribution required. The 556 ruku' sections are split into reading
+  passages at build time (scripts/build-passages.mjs). See src/quran/LICENSES.txt.
+  No Arabic text is bundled from v3.0.2.
+
+- Goodword Books, copyright-free English (2025) and Bengali (2023) translations.
+  Maulana Wahiduddin Khan and Prof. Farida Khanam, English.
+  Waliur Rahman, Chandpuri and the translation and editorial team, Bengali.
+  See src/quran/LICENSES.txt for individual credits, PDF links and source hashes.
+
+See also the `sources` field in src/quran/data.json.
+
+English fonts (fonts/latin/) — SIL Open Font License 1.1
+------------------------------------------------------------
+Inter, Manrope, Outfit, Plus Jakarta Sans, Fraunces (v3.0.1);
+Space Grotesk, Nunito, Source Sans 3, IBM Plex Sans, Lora (v3.0.4, Google Fonts Latin
+subsets, unmodified).
+OFL files: OFL-Inter.txt, OFL-manrope.txt, OFL-outfit.txt,
+OFL-plus-jakarta-sans.txt, OFL-fraunces.txt, OFL-space-grotesk.txt, OFL-nunito.txt,
+OFL-source-sans-3.txt, OFL-ibm-plex-sans.txt, OFL-lora.txt.
+
+Bangla fonts added in v3.0.1 (fonts/bn-new/)
+------------------------------------------------
+- Kalpurush — SIL Open Font License 1.0 (OFL-Kalpurush.txt)
+- Siyam Rupali — GNU GPL (see GPL-2.0.txt). Mere aggregation with
+  this app; the GPL applies to the font itself.
+- SolaimanLipi — SIL Open Font License 1.0 (OFL-SolaimanLipi.txt)
+  Substitute for Li Ador Noirrit. Re-checked for v3.0.2: Lipighor's font
+  licence and EULA (https://lipighor.com/EULA.html) forbid distributing the
+  font in any medium, so it cannot be bundled.
+- Bornomala — SIL Open Font License 1.0 (OFL-Bornomala.txt), v3.0.2.
+  Copyright © Codepotro; designer Jayed Ahsan Saad. Unmodified
+  Bornomala-Regular.woff2 v1.003 from the publisher's own web-font host
+  (https://webfonts.codepotro.com/bornomala/); the font's name table states
+  OFL 1.0. It replaces Lohit Bengali, the v3.0.1 stand-in.
+- AdorshoLipi — GNU GPL (see GPL-2.0.txt). Mere aggregation.
+  Substitute for Noto Sans Bengali UI, which is not a distinct
+  redistributable family (Noto Sans Bengali is already in the app).
+
+The Aref Ruqaa subset for the Arabic reward phrase is covered by
+fonts/ArefRuqaa-OFL.txt (SIL OFL 1.1).
+
+Earlier bundled UI fonts remain under the SIL Open Font License 1.1
+(fonts/ui/OFL-*.txt): Hind Siliguri, Noto Sans Bengali, Noto Serif
+Bengali, Anek Bangla, Tiro Bangla.
+
+Moon sighting, sun and moon positions and time zone (v3.0.6)
+-----------------------------------------------------------
+- moon-sighting 1.2.0 by Aric Camarata — MIT licence. Offline copy in
+  src/vendor/moon-sighting.js (telemetry, kernel download and file access
+  removed; no maths changed). Used for the Hijri date (Odeh crescent
+  criterion) and the sun and moon positions.
+- JPL DE442S planetary ephemeris (NASA Jet Propulsion Laboratory, published
+  by NAIF), unmodified, so it works offline. Since v3.0.8 the file is stored
+  as two byte-exact halves (public/ephemeris/part1/de442s.bsp.001 and
+  part2/de442s.bsp.002) that the app joins and checks by SHA-256.
+- Sun disc: NASA Solar Dynamics Observatory, Helioseismic and Magnetic
+  Imager continuum, 4096 pixels (public domain). Moon disc: NASA Scientific
+  Visualization Studio lunar colour map from the Lunar Reconnaissance Orbiter,
+  the 4096-pixel map projected to the near side (public domain). Both are in
+  public/sky/ and are drawn as spheres: the sun with limb darkening, the moon
+  lit by the sun, at the angular size of the sky. An engraved ring sits inside
+  each limb.
+- Mercury map: NASA / Johns Hopkins University Applied Physics Laboratory /
+  Carnegie Institution of Washington, MESSENGER MDIS global mosaic (public
+  domain), public/sky/mercury.png, sampled as a sphere.
+- Jupiter map: NASA / JPL / Space Science Institute, Cassini cylindrical map
+  PIA07782 (public domain), public/sky/jupiter-globe.png, sampled as a sphere.
+  Venus, Mars and Saturn remain the NASA disc photographs already in
+  public/sky/. Venus shows no surface to the eye, so the radar map is not
+  substituted. Saturn keeps the Cassini frame so the rings stay.
+- @photostructure/tz-lookup 11.8.0 — CC0 1.0 (public domain dedication).
+  Offline copy in src/vendor/tz-lookup.js; finds the time zone of the saved
+  location for the reading day.
+Full licence texts: src/vendor/LICENSES-v3.0.6.txt.
+
+Town and city names (v3.0.10)
+-----------------------------
+- GeoNames (https://www.geonames.org/), cities1000 (places with about
+  1,000 people or more, plus capitals), downloaded for v3.0.10. Licensed
+  under Creative Commons Attribution 4.0 (CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/). The list is stored in two
+  parts (src/geo/cities1000-part1 and cities1000-part2), joined and
+  checksummed in the app, and used offline to show the nearest town under
+  the saved coordinates and to look up a city and country entered in
+  Settings. Columns kept: name, latitude, longitude, country code, time
+  zone, population.
+
+
+Sky data (src/sky-data/, v5.9.0)
+--------------------------------
+- Stars: Yale Bright Star Catalogue, 5th Revised Edition (Hoffleit & Warren 1991),
+  CDS catalogue V/50. Public domain. Positions (J2000), V magnitudes and B–V colours
+  of the stars to magnitude 6.0 are used; credited on the astrolabe page.
+- Constellation stick figures and the English/Bangla names were written for this app.
+- Sun, Moon and planets: NASA JPL DE442S (the bundled kernel, unchanged).
+- Milky Way: drawn from galactic coordinates (no image or survey data).
+
+
+Sky data added in v8.1.0 (src/sky-data/constellation-boundaries.js, src/celestial-guide.js)
+--------------------------------------------------------------------------------------------
+- IAU constellation boundaries: Roman (1987), "Identification of a Constellation
+  from a Position", Publications of the Astronomical Society of the Pacific 99,
+  695-697; CDS catalogue VI/42. The 357-row B1875 boundary table was taken from the
+  Astropy project copy (astropy/coordinates/data/constellation_data_roman87.dat,
+  Astropy, BSD-3-Clause, https://github.com/astropy/astropy). It names the IAU
+  constellation of the Sun, the Moon and the zenith constellation.
+- Meteor shower peaks: International Meteor Organization (IMO) Meteor Shower
+  Calendar, working list (Table 6: maximum solar longitude on the J2000 equinox,
+  radiant, ZHR), https://www.imo.net/resources/calendar/. Peak instants are found
+  from the listed solar longitudes; local radiant altitude and moonlight are
+  computed from the bundled DE442S kernel. Real maxima vary by hours and rate.
+- Lunar phases, perigee/apogee, conjunctions and oppositions added in v8.1.0 are
+  computed on the device from the bundled NASA JPL DE442S kernel and the bundled
+  moon-sighting code. No additional data is bundled.

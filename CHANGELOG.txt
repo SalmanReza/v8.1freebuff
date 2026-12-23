@@ -1,0 +1,698 @@
+Prayer Times Desktop v8.1.0 — 2026-12-22
+Native SVG instruments, ivory nail needle, expanded astrolabe guide, unified Ishraq/Duha state, compact Prayer Record, dedicated Prayer History calendar and sidebar-free Settings.
+
+- Rendering: removed the raster underlay from the dial and kept the clock, prayer ring and astrolabe as native vector SVG.
+- Needle: restored the nail silhouette with an ivory head and dark outline; removed the fluorescent arrowhead.
+- Sky plate: below-horizon stars and constellation lines are drawn quietly; above-horizon targets stay crisp.
+- Tooltips: one timing controller for every interactive object (appear 120 ms, switch 120 ms, dismiss 0 ms, 3 px tolerance, star before constellation, targeted highlight only).
+- Expanded astrolabe: the upper Sun–Astrolabe–Moon card is unchanged; the lower area now holds The Celestial Sky (Sun, Moon, Planets, Stars, Constellations, Milky Way), Tonight's Sky and Upcoming Celestial Events (phases, meteor showers, encounters, local eclipses), with background eclipse search and a local polar-chart control.
+- Astronomy: IAU (Roman 1987) constellation lookup, DE442S lunar phases, perigee/apogee, distances, conjunctions, oppositions and galactic-centre altitude computed on the device.
+- Morning prayer: one record-aware state decides Ishraq or Duha on the live card, next event, clock page, prayer information page, voluntary list, reminders and countdown; recording early Ishraq exposes Duha as the upcoming prayer.
+- Home Prayer Record: compact weekly statistics and seven equal Saturday–Friday cards with progress rings; one Prayer History button replaces the period controls.
+- Prayer History: dedicated calendar with Day, Week, Month, Year and All records views, Gregorian and Hijri dates, prev/next/Today, direct date pick, Fard/Sunnah/Nafl/Voluntary filters, period statistics and recorded timestamps and rak‘ahs. Records stay in the existing store with no second copy.
+- Settings: removed the sidebar; twelve full-width sections (Location, Prayer calculation, Appearance, Language and fonts, Sound and completion feedback, Time adjustments, Windows and reminders, Reward messages, Prayer recovery, Backup and reset, Qur’an reading, Sources and licences). Theme transitions stay on.
+- Localisation: English and Bangla labels for the new cards, history calendar and settings sections.
+
+Prayer Times Desktop v8.0.0 — 2026-12-22
+Prayer Record, compact backups, two polar charts, observing guide, prayer information and settings updates.
+
+Prayer Times Desktop v7.0.0 — 2026-12-22
+
+Update 2
+- Isolated Ishraq and Duha selections, ignore actions and reminders. Blocked empty completions and preserved saved records.
+- Aligned the next event on the prayer clock, astrolabe and tray with the actual sequence of prayer windows and pauses.
+- Added complete English and Bangla pause messages, precise boundary times and weather times that follow the forecast location across clock changes.
+- Removed remaining historical banners. Separated actual solar crossings from polar estimates and corrected Asr ordering on short winter days.
+
+Earlier v7.0.0 changes
+Smoothed the clock dial and pointer, fitted expanded instruments on opening, aligned the prayer summaries and added event buttons and the next prayer countdown.
+
+Redesigned cards, progress, settings, the astrolabe and clock. Added a solar gradient, a shared night label and full-width consecutive morning arcs.
+Added ten dark and ten light themes, day and night scheduling, Windows colour mode, and separate English and Bangla font selections.
+Updated progress icons and message rotation. Removed retired historical and date-based hadith panels.
+Bundled Goodword English 2025 and Bengali 2023 offline in Unicode.
+Switched solar pauses to local ephemeris crossings with labelled estimates for unreachable thresholds.
+Fixed missing times in progress text. Combined simultaneous alerts and included the morning phases and pauses.
+Updated the single morning card, delayed optional Duha until its phase and retained both records.
+Preserved reading IDs and added offline licence notices.
+
+Prayer Times Desktop v6.0.2 — 2026-12-21
+Added a Weather heading and twelve hourly forecasts on Home and in the clock strip.
+Slimmed the footer panels and fitted the expanded dials to the available screen height.
+Centred the clock readout including both dates, aligned the curved labels and removed voluntary prayer circles from the timetable.
+Planet fading and localized visibility tips. Node.js 24 for Windows builds and GitHub Actions.
+
+Prayer Times Desktop v6.0.1 — 2026-12-21
+Bezel fix — Flip now mirrors every hour and quarter-hour with the sky, including after manual rotation.
+Corrected build — Uniform outward-facing 24-hour numerals and a full Duha arc with Ishraq nested only at the start.
+Two prayer rings, clockwise bezel, optional Duha after Ishraq, localized sky details, clearer weather and solar duration strips.
+
+Prayer Times Desktop v6.0.0 — 2026-12-21
+
+- Moved the two astrolabe controls to the lower right. Rotate cycles through enable, lock and reset. Flip works independently.
+- Rebuilt the reversible 24-hour bezel with 96 quarter-hour marks and readable numerals.
+- Widened prayer tracks and positioned their curved labels using measured font metrics.
+- Matched the two home cards, expanded headers and central dials. Long labels wrap within their tiles.
+- Balanced the Sun and Moon readouts with solar right ascension, day length and distance.
+- Centered the expanded clock columns and interleaved voluntary windows with the five daily prayers.
+- Applied Shurūq, Zawāl and Ghurūb to the three prohibited intervals and updated the Bangla labels.
+- Compacted home weather, retained the expanded weather grid and matched the Home and Settings icons.
+- Added release regression checks, a repeatable browser check and a Windows workflow at .github/workflows/build-windows.yml.
+
+Prayer Times Desktop v5.10.0 — 2026-12-20
+
+- Home-page dial sizing preserved inside original compact card height
+- Expanded Astrolabe and Clock hero panels unified with consistent box framing and balanced vertical alignment
+- Razor-sharp dial rendering (removed SVG feGaussianBlur filters, refined clock curved text & smooth fade)
+- Progress Figure Updated Design 2: Watch-Complication Concentric Tracks
+- Astrolabe Final Single-Bezel #1 Sky display (dial-only, ~89% sky plate, bare-eye DE442S + Yale BSC5 + NASA 3D, 3-tier hover-only)
+- Tightened window edge spacing & exact geometric clock centre alignment
+- Unified pill-shaped segmented control capsule (Rotate | Flip | Reset) docked top-right
+
+Prayer Times Desktop v5.9.0
+===========================
+Built from v5.7.0. Prayer calculations stay on the selected method and madhhab.
+
+1. Astrolabe → Planetarium. The plate on the home card, on the expanded astrolabe page and in the header mini is now one Planetarium sky plate (src/sky-plate.js, src/sky-engine.js, src/sky-tips.js, src/sky-brightness.js, src/sky-data/).
+   - Naked-eye objects only: stars to magnitude 6.0 from the Yale Bright Star Catalogue 5th ed. (BSC5, public domain, credited on the astrolabe page); Sun, Moon and planets from the bundled JPL DE442S kernel; the Milky Way drawn from galactic coordinates.
+   - Our own English/Bangla names and our own stick figures for all 88 IAU constellations, with Bangla and English hover cards for stars, constellations, the Milky Way, horizon, twilight lines, ecliptic, equator, the Sun's path, now, noon, midnight and zenith.
+   - The rim is at declination −66.2°. Constellations that never rise at Dhaka (Octans, Mensa, Apus, Chamaeleon, part of Hydrus) lie beyond the rim and are not drawn.
+   - Real-time sky brightness: twilight luminance, natural night sky (21.8 mag/arcsec²) and moonlight (Krisciunas & Schaefer, k = 0.20, Kasten & Young airmass) give the naked-eye limit; fainter stars fade out (to a residual 0.12 opacity) and stars take their B–V colours only as the sky darkens.
+   - Rotate, Flip and Reset are kept.
+   - Removed: astrolabe-view.js (the d3-based plate), sky-instrument.js and BRIGHT_STARS. No d3-celestial files were bundled in v5.7.0, so none had to be removed.
+2. Clock → Tiered steps (src/ring-clock.js). Main ring 28, lanes 12.5 and 7, connectors 2.6. A rolling 12-hour window with the six waqts and the three ⊘ forbidden notches, at most two lanes (anything more is on hover), engraved curved labels, no NOON/MIDNIGHT text. The centre time sits on fixed digit slots, so it is centred exactly and never shifts as the digits change (measured offset 0.12 px at 520 px). The same clock is on the home card, the expanded clock page and the header mini.
+3. Today's Progress → v8 rosette. Nine petals with Fard / Sunnah / Nafl bands; Ishraq and Duha are separate petals; the Qiyam petal's bands are Witr, Tahajjud, Qiyam (inner to outer), labelled "Qiyam al-Layl" with "Witr · Tahajjud" beneath. Four colours only. The centre is the count numeral and five pips, turning into a solid blue disc at 5/5. The seasonal layer is unchanged.
+4. Weekly → the same rosette, scaled for each day cell; petal names appear on hover only.
+5. Symmetrical expanded pages. Both pages share one layout: the same header with equal minis; a 600 px top card with 380 / 536 / 380 columns and a 520 px figure; the same lower panel (138 px hero, 5 × 2 tiles of 64 px, an 8-column group block, a 3 × 8 grid of 48 px hour cells, seven 150 px cards); and a pair of 270 px cards. The two pages come out the same height.
+   - Clock page: one weather panel on that tile system. Every Open-Meteo field the app fetches is shown: current block (feels like, humidity, dew point, cloud cover, air quality, wind, gust, rain now, pressure, high/low), Sky (sunrise, sunset, UV now, UV max, visibility), Rain (rain now, rain today, chance today), Air (US AQI, European AQI, PM2.5, PM10, O₃, NO₂, SO₂, CO). Hour cells show time, icon, temperature and rain chance; hovering shows feels like, humidity, wind, gust, cloud, UV, visibility, pressure, dew point and precipitation. Day cards add rain total · chance, UV max and sunrise–sunset. °C/°F and the instant language switch are kept. Bottom pair: Completion | Sky now.
+   - Astrolabe page: Sun table | plate | Moon table. A live sky panel: right now (permitted/forbidden, the next threshold with its sun angle, degrees and time to go, Qibla bearing, shadow now / at noon / at Asr for your madhab, daylight left, sky state); tonight (night length, night begins, first third ends, middle of the night, last third for Tahajjud, suhoor ends, Ishraq from, Duha until); the prayer thresholds as sun angles (Fajr, Sunrise, Ishraq, Zawal, Asr, the other madhab's Asr for reference, Maghrib, Isha), each highlighting its circle on the plate on hover; the next 24 hours of sun altitude and shadow length; and seven coming-up cards (next crescent evening with the Odeh verdict and the cloud forecast once within range, Ramadan, the White days, the next eclipse seen here with Kusuf/Khusuf, the Sun over the Kaaba in your local time, the new moon, Eid al-Fitr). Bottom pair: Prayer now | Location and instrument (coordinates, Rotate / Flip / Reset help, BSC5 and DE442S credit).
+6. Logo: the khatam mark in the header follows each theme through --brand-ink (falling back to the theme accent).
+
+Tests: old suites that covered replaced parts were updated. Tests that only checked the removed plate, clock API, ring figure, star and old logos are marked test.skip with a "[retired in v5.9.0]" note saying what replaced them. New tests: tests/v580.test.js.
+
+Prayer Times Desktop v5.7.0
+===========================
+Built from v5.6.0. Prayer calculations stay on the selected method and madhhab.
+
+1. The progress star is gone. The layered progress ring is back, on the home page and in every week cell, in the same square the star used. Inside to outside: Fard, Sunnah, Nafl, Voluntary, and a fifth ring only on a day with a date-specific prayer. Each ring is split into one block per prayer, with the same clear gap between blocks on every ring. A full ring is one closed ring with no seam.
+2. The ring starts blank. An unfinished block is an empty slot, a thin neutral outline with no fill and no tint. A block fills with its prayer's solid colour only when that prayer is marked complete, and Undo empties it again. Colours: blue Fard, green Sunnah, yellow Nafl, red for every voluntary prayer, date-specific ones included. The star looked partly filled because its unfinished segments were painted with a 42% tint of the prayer colour; that tint is gone.
+3. The astrolabe is drawn as three sheets of glass stacked a little apart: the plate (horizon and altitude grid) sits down in the instrument, the rete (stars, ecliptic and its ring) is a tinted sheet over it with a soft shadow on the plate, and the rule is a clear glass bar through the pivot that lies across the sun's hour. Each sheet has a light top edge and a dark lower edge, and the colours follow the theme. The sun, moon, planets, the parallactic turn and the spin still come from the ephemeris every second, and the horizon math is unchanged. The glass takes no pointer, so hover tips, dragging and flip work as before.
+
+4. The opening animation is gone: no splash, no zoom and no fade. The window is still fitted to its final size before it is shown, and the app then appears in one frame at that size, small, maximised, fullscreen or 4K, with no layout jump. The first screen is still drawn before the window is shown.
+
+Prayer Times Desktop v5.6.0
+===========================
+Built from v5.5.5. Prayer calculations stay on the selected method and madhhab.
+
+1. The progress star keeps the four touching layers and sharp points. Each layer is the colour of that prayer: blue Fard, green Sunnah, yellow Nafl, red Voluntary, saffron when a date-specific prayer is present. A finished segment is that solid colour, including the Fard centre. An unfinished segment is a tint of the same colour, not a stripe and not a white gap.
+2. The astrolabe is the original plate again. Tick, grid, limb and numeral sizes are the plate's own sizes. Hairlines that would be thinner than one device pixel are lifted to one pixel, and the degree text scales with the dial so it stays crisp from the smallest window to 4K. The horizon math and the ephemeris are unchanged.
+
+Prayer Times Desktop v5.5.5
+===========================
+Built from v5.5.2. Prayer calculations stay on the selected method and madhhab.
+
+1. The progress star is drawn again as four similar stars (five when a date-specific prayer is present) that share an edge. Fard, Sunnah, Nafl and Voluntary each keep their own colour, and the colours meet: there is no white gutter between layers. A finished Fard star, including the centre, is the Fard blue. The points stay points. There is no rounded join and no bitmap, so the edge stays smooth from the smallest window to 4K. An unfinished segment is a tint of that layer's colour.
+2. The astrolabe degree ring, ticks, grid and limb are drawn as screen-pixel hairlines, and the degree numerals grow with the dial instead of staying a few pixels tall. They stay crisp from the smallest window to 4K. The horizon math, the ephemeris and the prayer calculations are unchanged.
+
+Prayer Times Desktop v5.5.2
+===========================
+Built from v5.5.1. Prayer calculations stay on the selected method and madhhab.
+
+1. The progress star is a sharp filled band again. A finished prayer is a slice of that same band, cut on the star's own point, so it sits in the track, meets the next prayer, and does not grow a round cap. A same-colour stroke only covers the anti-aliased edge. The star is the vector itself at every window size. The bitmap that replaced it, and went jagged when the window grew, is gone. A finished Fard star is still the Fard blue.
+2. The system-tray tooltip says the time in words: "10 hours 26 min left", "1 hour left", "26 min left". Bangla uses ঘণ্টা and মিনিট. Seconds are still counted, so the minute changes the instant it should, and they are still not shown.
+3. The window eases in only after its size has stopped changing. Until then the page is not a scaled layer, so a maximised or fullscreen open does not resize during the zoom. The zoom is one compositor layer, armed after that settle, and the plate, the clock and the ephemeris are not redrawn during the zoom.
+4. The astrolabe was checked against the horizon. A body's altitude and azimuth, converted through the same stereographic transform as the altitude circles, land on that circle (the error on the sun is under a hundredth of a unit). The compass degree is the same azimuth. Places, the parallactic turn and the spin still come from the ephemeris every second. Nothing in that math was wrong, so it was not changed.
+
+Prayer Times Desktop v5.5.1
+===========================
+Built from v5.5.0. Prayer calculations stay on the selected method and madhhab.
+
+1. The horizon is the sky a person can see, 180° from side to side. The sun's true radius on this plate is half a degree times the stereographic scale at the equator. One magnification (16×), shared by every body, makes that disc visible and still small beside the altitude grid. The moon keeps the true ratio. Planets keep the true ratio too, so they stay points beside the sun, which is how the eye sees them; only a body under the floor is lifted, and that lift does not enlarge the others. The local plate scale then grows a body toward Capricorn and shrinks it toward the pole, matching the grid at that place. The centre is still the horizon degree of the altitude and azimuth.
+2. Every body stays a NASA sphere (or a NASA artist's map). It moves to that horizon place every frame, turns by the parallactic angle, and spins on its own axis from the ephemeris. The picture is redrawn when the spin has moved a hundredth of a degree, which for Jupiter, Saturn and Mars is about once a second.
+3. Progress stars use rounded corners instead of sharp joins, and each star is painted into a supersampled canvas, so the edge stays smooth from the smallest week cell to a 4K window. A finished Fard star is still the Fard blue.
+
+Prayer Times Desktop v5.5.0
+===========================
+Built from v5.4.5. Prayer calculations stay on the selected method and madhhab.
+
+1. Astrolabe element sizes now follow the local plate scale of the horizon math. A body's drawn radius is the base angular ratio multiplied by the stereographic scale at its declination (relative to the equator), so the size matches the altitude-circle spacing at that place. The gain is limited (0.55–1.65) and the existing floor and cap remain, so nothing covers the engraving and nothing becomes invisible.
+2. Every body remains a NASA (or NASA-artist) sphere that moves to the horizon-calculated place, rotates by the parallactic angle, and spins on its own axis from the ephemeris every second.
+3. Progress stars are now smooth centerline strokes with round joins and caps. They stay polished at every window size from the smallest weekly card to 4K; the old filled polygons with sharp miters are gone.
+
+
+Prayer Times Desktop v5.4.4
+===========================
+Built from v5.4.3. Prayer calculations stay on the selected method and madhhab.
+
+1. The system-tray tooltip shows only hours and minutes (HH:MM). Seconds are still counted: the tooltip refreshes every second, so the minute changes the instant remaining time crosses a minute boundary, but the seconds digits are never shown. The display is ceiling-rounded so it never reads 00:00 while time remains.
+
+Prayer Times Desktop v5.4.3
+===========================
+Built from v5.4.2. Prayer calculations stay on the selected method and madhhab.
+
+1. Sun, moon and planet discs are a fixed fraction of the plate again. v5.4.2 stretched them by the stereographic scale, so in December the sun sat on Capricorn and covered the engraving, the stars and the labels. The sun is 0.108 of the plate wherever it is. The moon keeps the true ratio. A 42″ planet is half that disc. A body under the floor is lifted alone, and no planet is drawn as large as the sun.
+2. Places, spin and illumination still update every second from the ephemeris. Hover tips still show the true apparent size.
+
+Prayer Times Desktop v5.4.2
+===========================
+Built from v5.4.1. Prayer calculations stay on the selected method and madhhab.
+
+1. Sun, moon and planets take their size from this plate. The fitted fraction (the sun 0.108 of the plate on the equator, a 42″ planet half of that) is the size at declination 0. The stereographic scale, the derivative of the plate radius, then stretches a body toward Capricorn and compresses it toward the pole. A body under the floor is lifted alone. A planet is never drawn as large as the sun. Hover tips still show the true apparent size.
+2. The version is only the small text in the lower-right corner. It is not on the wordmark.
+3. A finished Fard star is polished gold: a small bright glint, then antique gold, then a dark metal rim. The count stays dark ink.
+
+Prayer Times Desktop v5.4.1
+===========================
+Built from v5.4.0. Prayer calculations stay on the selected method and madhhab.
+
+1. The window opens like an iPhone app. One zoom from the centre and one fade, on one curve that arrives with no speed left. The launch mark is still. The version stays in the lower-right corner, outside the zoom, so the last frame does not tug it.
+2. Venus is the Magellan cylindrical map and Mars is the Viking cylindrical map. With Mercury and Jupiter they are drawn as spheres and turned by the IAU spin, sampled every second. The picture changes when that turn is large enough to see. The sun keeps the SDO photograph and turns from that face at the Carrington rate. The moon keeps the LRO photograph and rocks by its optical libration. Saturn keeps the Cassini frame, rings included, and is not spun. Stars stay points.
+3. Sizes are unchanged. The sun is 0.108 of the plate, the moon keeps the true ratio, and a 42″ planet is half the sun's disc. A body under the floor is lifted alone.
+4. The progress star is a fill only. The same-colour stroke and the moving gold highlight are gone, so the tips are not a second jagged edge.
+
+Prayer Times Desktop v5.4.0
+===========================
+Built from v5.3.0. Prayer calculations stay on the selected method and madhhab.
+
+1. Mercury is drawn. It is the naked-eye planet the DE442S kernel already carried and the plate did not. Uranus, Neptune and Pluto stay off the plate: they are not a reliable naked-eye sight. Stars stay points, which is how the eye sees them.
+2. Mercury uses the NASA MESSENGER map and Jupiter the NASA Cassini cylindrical map. Both are drawn as spheres, turned by the IAU spin, and sampled every second from the same clock as the ephemeris. The picture is refreshed when that turn is large enough to see, so the clock does not hitch. The sun, moon, Venus, Mars and Saturn stay NASA photographs. Venus and Mars are lit by the live illuminated fraction. The moon stays tidally locked. Saturn keeps the Cassini frame so the rings are not cut into a disc.
+3. Sizes are unchanged: the sun is 0.108 of the plate, the moon keeps the true ratio, and a 42″ planet is half the sun's disc. A body under the floor is lifted alone. Mercury is one of those, and lifting it does not enlarge Jupiter.
+4. The tray tooltip uses the same hours, minutes and seconds as the card, and it is rewritten every second even while the window is hidden.
+5. The progress star keeps its shape. A hairline of the same colour covers the stair-stepped edge, and the count is not rewritten when it has not changed.
+6. Rotate and Flip keep their place and their size. The face is a finer circle, with twelve round ticks, and the icons are the same arrow and spindle drawn on a larger grid so they stay smooth at 4K. The astrolabe and the clock, and the strip, are the same size.
+
+Prayer Times Desktop v5.3.0
+===========================
+Built from v5.2.1. Prayer calculations stay on the selected method and madhhab.
+
+1. Sun, moon and planets are sized as fractions of the plate, so they stay in proportion when the astrolabe grows or shrinks. The sun is 0.108 of the plate radius, and the moon keeps the true size ratio, so the plate stays the larger object. A 42″ planet is half the sun's disc: large enough to see, still clearly smaller. Only a body that would vanish is lifted, and that lift does not enlarge the others. Hover tips still show the true apparent size from the ephemeris, which still updates every second.
+2. Rotate and Flip are true circles. The ticks are equal radial marks. Rotate is a circular arrow with a tangent head. Flip is a spindle with two matching semicircles.
+3. The version in the corner is readable. The open is one ease from the mark into the app, without a wait for the window to settle.
+
+Prayer Times Desktop v5.2.1
+===========================
+Built from v5.2.0. Prayer calculations stay on the selected method and madhhab.
+
+1. Sun and moon stay the two discs you see when you look up, at their true size ratio, and smaller on the plate so they no longer cover it.
+2. Each planet keeps that same angular ratio to the sun. A 42″ disc (Jupiter through most of the year) is about a quarter of the sun, not another sun. Only a body that would vanish is lifted to a small bead, and that lift does not enlarge the others. Saturn still includes its rings.
+3. Places, distances, diameters and illumination still come from the ephemeris every second. The hover tip shows the true apparent size.
+
+Prayer Times Desktop v5.2.0
+===========================
+Built from v5.1.0. Prayer calculations stay on the selected method and madhhab.
+
+1. The window opens at the correct size for any monitor or restored size. It is prepared off-screen so the first paint is already full, then the app eases in with a short Apple-style scale and fade. No corner flash, no empty region.
+2. On the astrolabe the sun and the moon stay the two discs you see in the sky, at their true size ratio. Venus, Mars, Jupiter and Saturn keep that same angular ratio, so Jupiter stays larger than Venus and Mars stays the smallest, and every planet stays clearly smaller than the sun. Only a body that would shrink to a speck is lifted to a small visible disc. Saturn includes its rings. Distances, diameters and illumination come from the ephemeris every second; a planet's globe is lit by that fraction, facing the sun. Hover tips remain.
+3. A finished Fard star is one bright gold fill. The inner sheen is gone. The count (5/5, or ৫/৫) is dark ink in every theme, font and language.
+
+Prayer Times Desktop v5.1.0
+===========================
+Built from v5.0.2. Prayer calculations stay on the selected method and madhhab.
+
+1. A finished Fard star fills with shining silver, not gold. The centre count (for example 5/5) is black, so it stays readable on the silver.
+2. Venus, Mars, Jupiter and Saturn stay NASA photographs (spheres for the first three, Cassini rings for Saturn). Each one has a hover target again, so the live tip still opens. Their places refresh every second from DE442S once the kernel is loaded, in the same topocentric frame as the sun and the moon.
+
+Prayer Times Desktop v5.0.2
+===========================
+Built from v5.0.1. Prayer calculations stay on the selected method and madhhab.
+
+1. The Nafl key under A Blessed Reminder is yellow in the light themes as well as the dark ones. A light-theme rule was painting that dot black (#141414) and it outranked the yellow token.
+2. When all five Fard are done, that star fills with shining gold. The count stays as a number, a slash, and a 5, and the 5 is shining silver.
+3. Weather hours and day names are the Open-Meteo local time of the saved place. A missing live field falls back to that hour's forecast instead of a blank. Wind direction is drawn as an arrow. is_day is accepted as 1 or true.
+4. Venus, Mars and Jupiter on the astrolabe are NASA photographs drawn as spheres (Magellan PIA00271, Viking PIA00407, Juno PIA22946). Saturn is the Cassini equinox photograph, rings included. Their places use the DE442S kernel in the same topocentric frame as the sun and the moon.
+
+Prayer Times Desktop v5.0.1
+===========================
+Built from v5.0.0. Prayer calculations stay on the selected method and madhhab.
+
+1. Windows notifications show again. The app registers its own notification identity on startup (the identity Windows requires before it will display a toast). A missing or incomplete Start Menu shortcut no longer hides the reminder, and a failed send is tried again instead of being forgotten.
+2. Turning prayer notifications on sends one toast immediately, so you can see that Windows accepted it. If Windows refuses, Settings says why.
+3. A prayer-start or prayer-end reminder that Windows rejects is sent again on the next check. It is not marked as already sent.
+
+Prayer Times Desktop v5.0.0
+===========================
+Built from v4.7.1. Prayer calculations stay on the selected method and madhhab.
+
+1. Old release evidence is gone (evidence-v3.0.2 through evidence-v3.0.8), and so are the old checklists. None of them were loaded by the app.
+2. Unused scripts are gone: the old browser checks, the side-by-side compare scripts, the retired logo generator and the towns15000 builder. Passage rebuild, the offline vendor copies and the Windows build scripts stay.
+3. A folder you upload on GitHub holds at most 99 files and is at most 24 MB. Fonts stay in fonts/. The ephemeris halves stay in kernel-part1/ and kernel-part2/. The app still reads them as ephemeris/part1 and ephemeris/part2. The countdown page is unchanged.
+
+Prayer Times Desktop v4.7.1
+===========================
+Built from v4.7.0. Prayer calculations stay on the selected method and madhhab.
+
+1. GitHub upload. Each folder holds at most 100 files and is at most 25 MB, so a folder can be uploaded on its own. Fonts now live in fonts/, and src stays under 100 files. The ephemeris halves live in kernel-part1/ and kernel-part2/. The app still reads them as ephemeris/part1 and ephemeris/part2, then joins them and checks the length and SHA-256.
+2. The unused towns15000 list is gone. Town lookup still uses the cities1000 gazetteer.
+3. The prayer countdown page is unchanged from v4.7.0: the clock is centred, preferred time and the passage are one pair, and the tick circles are the full-width home row.
+
+Prayer Times Desktop v4.7.0
+===========================
+Built from v4.6.5. Prayer calculations stay on the selected method and madhhab.
+
+1. The prayer countdown page is symmetric. The name and the begins/ends line sit on the same centre line as the clock. "Time remaining" sits under the clock only.
+2. Preferred time and the passage are one pair: the same height, the text centred in each card.
+3. Completion is its own full-width card. Its tick circles are the home circles: one row, left start, the same size and the same gap. They are no longer squeezed into the half-width card.
+4. Event timing is one aligned bar: the label, the range, the day, and the note share one line.
+
+Prayer Times Desktop v4.6.5
+===========================
+Built from v4.6.4. Prayer calculations stay on the selected method and madhhab.
+
+1. Current status on the clock page no longer repeats the main countdown or the clock range. Each fact sits in its own card. At night the line follows the hour (early night, late night, almost midnight), not the fact that the sun once set. The progress title is that same time of day, and the line under it is the whole dictionary sentence, a new one each time the app is shown again.
+2. The five daily prayers are one size and one arrangement. A long name no longer makes one card taller. The voluntary cards use that same height.
+3. Today’s progress is a set of nested sharp stars that fill their side of the card at every window size. One completed prayer lights its layer from the middle of one point to the middle of the next. Every layer has the same width, in both the light and the dark theme. The centre still shows how many of the five are done, sized to sit inside the inner star in either language and any font.
+4. The weather card also draws wind direction, gusts, dew point, the rain amount, and air quality (US AQI, and on the clock page the particles and gases). Prayer times and the astrolabe readout wrap onto their own lines instead of being cut off.
+5. The clock has an outer lip in every theme, including white, the same idea as the astrolabe rim. The weather tiles and the six hours share one grid, so a reading never sits in a half-empty row. The astrolabe lines stop above the rotate and flip switches.
+6. An unfinished prayer on the progress star is the opposite colour of that layer, in both the light and the dark theme. A finished prayer is the layer colour, so it shows against the rest of the star.
+7. Each astrolabe reading sits in its own card, the same kind as sunrise, zawal and before sunset. The weather place, temperature and condition sit in one card, and the clock panel shows air quality in its own card.
+8. The clock disc is the same size as the astrolabe on the home page, the large page and both top bars, at every window size. The seconds dot glides instead of stepping.
+9. When today's progress stacks, the star is centred and the lines under it are centred, at every width of that card.
+10. A prayer name is never drawn on the clock face. It sits in the band outside the rim, and the current prayer is still named when the window is narrow. On both expanded pages the location chip stays at the end of the top bar and the strip between the title and that chip is centred. Below that, the instrument stays on the centre line, with equal side columns, and those columns stack centred rather than stretching to the left edge. The weather strip grows to fit its cards and hours, so a smaller window no longer crops them, and six hours only break into rows of six, three or two.
+11. A recorded other voluntary prayer has no enter-total box and no circles. One Undo prayer sits on the right of the rak‘ah line. Each press removes the newest entry, then the one before it, until they are gone.
+12. Undo prayer, on every recorded card, plays the Mark Complete click backwards. It stays silent when tick sound is off.
+13. The mark is a measured astrolabe: a degree limb, the left plate, a crescent with the star in its opening, and a sun on the right. In the window it takes the active theme colour. The taskbar and the tray keep that same mark in gold, on a transparent ground.
+14. The clock names the prayer that is open now, not only the next one. When several prayers are open together they share one line outside the rim, so the name is not dropped for being too tall. The open prayer has its own mark on the ring.
+15. The progress key is a small smooth circle: Fard, Sunnah, Nafl and Voluntary. Nafl is black with a thin light edge. Voluntary is the same red and black stripe as the star. The count line above that key is gone, because Completion summaries, under the card, already says what was recorded.
+16. The rotate and flip switches sit in a row under the astrolabe. A smaller window no longer lays them over the readings.
+17. The astrolabe stays a vector from the smallest window through 4K: it is no longer flattened by a shadow filter or a pinned layer, and the plate curves are drawn to a hundredth of a unit. Rotate and Flip are true circles, drawn as SVG discs rather than a CSS border.
+18. Today's progress star starts blank. A finished prayer fills blue for Fard, green for Sunnah, yellow for Nafl, and red for Voluntary, in both the light and the dark theme. A date-specific prayer is a separate saffron outer ring, not a second red.
+19. Tick circles on every card use those same colours: blue Fard, green Sunnah, yellow Nafl, red Voluntary, saffron for a date-specific prayer. The check is dark on yellow and saffron so it stays readable.
+20. On Friday, ticking Jumu‘ah opens the Sunnah and Nafl after it, the same as ticking Dhuhr. Jumu‘ah is the midday Fard; it is not a second prayer that leaves those circles locked.
+21. The next-event card matches the other cards. The name and a compact countdown sit side by side, the verse uses the spare height, and the type stays clear of the edge in English, Bangla, and both themes. The countdown is no longer a full-width clock.
+22. The weather reading is a centered cluster: the live line, the place, and the temperature with its condition share one middle. It does not stretch across the column, so the clock and the astrolabe stay the same disc on the same line.
+23. The home astrolabe and the home clock sit in the vertical center of their cards. The space above each disc matches the space below it.
+24. Every home card shares one inset from the window. The prayer-event section no longer adds its own side padding.
+25. The sun and the moon on the astrolabe have a soft round edge and a smooth ring. The old tick marks read as a jagged gear at this size.
+26. The home astrolabe names the sun’s and the moon’s azimuth, and adds declination, rise, set, noon and the moon’s age. The large astrolabe page adds the same, plus hour angle, apparent size and the moon’s distance, all from the ephemeris.
+27. The sun and moon columns beside the astrolabe have the same six rows and the same height. The pause times sit in one row under the dial, not on one side.
+
+Prayer Times Desktop v4.6.4
+===========================
+Built from v4.6.3. Prayer calculations stay on the selected method and madhhab.
+
+1. Today's progress no longer says Today a second time. The eyebrow stays Today's progress. The title is the first word of the progress line, and the sentence under it is the rest of that line.
+2. Rotate turns off when the clock page or the astrolabe page opens, so the dial does not keep spinning. The rotate button cycles: the first click turns it on, the second turns it off, and the third returns the astrolabe to its upright position.
+3. The sun and the moon remain NASA's photosphere and lunar surface, now taken from 4K maps and drawn as spheres at the angular size of the sky. An engraved ring, in the language of the plate, sits inside the limb. Nothing is drawn past it.
+
+Prayer Times Desktop v4.6.3
+===========================
+Built from v4.6.2. Prayer calculations stay on the selected method and madhhab.
+
+1. The arrow on the sun is gone. The sun is only NASA’s photosphere, and the moon is only NASA’s lunar surface, drawn as spheres. Their diameters are the angular sizes from the ephemeris, so the sun is larger than the moon only by the difference you see in the sky. Nothing is drawn past the limb.
+2. Ticking Qiyam al-Layl and marking it complete records Qiyam al-Layl. It is not counted as Tahajjud. Ticking Tahajjud records Tahajjud. Ticking Witr records Witr. Tahajjud and Witr still count toward Qiyam al-Layl, because they are kinds of night prayer.
+
+Prayer Times Desktop v4.6.2
+===========================
+Built from v4.6.1. Prayer calculations stay on the selected method and madhhab.
+
+1. The sun and the moon on the astrolabe are spheres drawn from NASA’s pictures: the SDO/HMI photosphere and the LRO lunar surface. The sun has the limb darkening we see in the sky. The moon is lit by the sun, so its phase is the real terminator and its face does not spin. The two discs stay in the angular-size ratio of the real sky, from the ephemeris when it is loaded. If the sphere cannot be drawn, the same pictures stay on the plate. Prayer times are unchanged.
+
+Prayer Times Desktop v4.6.1
+===========================
+Built from v4.6.0. Prayer calculations stay on the selected method and madhhab.
+
+1. The four live rings (sun, moon, twilight and moon age) turn with the astrolabe. They stay on the degree ring and the hour ring when the dial is rotated or flipped.
+2. The sun and the moon on the astrolabe are NASA’s own discs: the SDO/HMI photosphere and the LRO lunar surface, at the angular size we see in the sky. The moon’s phase still faces the sun. The surface does not spin. Prayer times are unchanged.
+3. Only the clock dial opens the clock page, and only the astrolabe disc opens the astrolabe page. The weather and the rest of either panel do not.
+
+Prayer Times Desktop v4.6.0
+===========================
+Built from v4.5.0. Prayer calculations stay on the selected method and madhhab.
+
+1. The expanded astrolabe and the expanded clock are the same size on every page. The strip above each of those pages is the same panel in the same place, between the mark and the location.
+2. The mark in front of a reward line follows the time of day. Midday and afternoon use a sun, not a crescent.
+3. The progress sentences use that same mark.
+4. The window stays hidden until the first screen has painted, so the desktop does not show through an empty frame. It still appears if the page never signals.
+5. The sun and moon discs follow their real angular sizes: IAU radius over the DE442S distance, refreshed while the sky is on screen. Until the ephemeris is ready they keep the mean sizes. Prayer times stay on the selected method.
+6. A prayer that has not started says “starts in”, on the obligatory cards and the voluntary cards. A prayer that is open still says “ends in”.
+
+Prayer Times Desktop v4.5.0
+===========================
+Built from v4.4.1. Prayer calculations stay on the selected method and madhhab.
+
+1. The astrolabe is the original plate again: the degree ring, the 24-hour ring, the altitude and azimuth grid, twilight arcs, star names, the cardinals, NOON and MIDNIGHT, the planets, and the sun with the calculated moon. It follows the language, the font and the theme, on the home dial and on the large page. Planets, eclipses and the weather sunrise and sunset still come from the bundled ephemeris.
+2. Prayer names sit outside the clock again, in the clock’s own margin. They no longer cover the time, and they no longer cover the weather, in English or in Bangla.
+
+Prayer Times Desktop v4.4.1
+===========================
+Built from v4.4.0. Prayer calculations stay on the selected method and madhhab.
+
+1. The home astrolabe is the full plate again: the degree ring, the 24-hour ring, the altitude and azimuth grid, the twilight arcs, star names, the cardinals, NOON and MIDNIGHT, and the sun with the calculated moon. Language, font and theme are unchanged. On the large page the planet names and every 10° of the compass are shown as well. Planets, eclipse start, peak, end and coverage, and the weather sunrise and sunset still come from the bundled ephemeris. Prayer times do not.
+2. Prayer names on the home clock stay inside the dial, under the date. They no longer cover the weather.
+
+Prayer Times Desktop v4.4.0
+===========================
+Built from v4.3.0. Prayer calculations stay on the selected method and madhhab.
+
+1. The home astrolabe and the clock-and-weather card are the same height as the prayer event card, and the same width as each other. The two discs stay the same size at every window size, including when the cards stack. Weather stays fully visible and centred. The unit is smaller than the temperature and stays beside it, inside the box, at every window size. Later hours are not dropped when the column gets narrow.
+2. On the expanded clock and expanded astrolabe pages, the top strips are the same size, and the gap under each strip matches the gap between the cards.
+3. The moon’s lit limb is the calculated phase and turns to face the sun, on light and dark themes. A new moon is a dark disc, not a pale full moon.
+4. The line under the next-event countdown no longer repeats the location. It keeps the begins-at time.
+5. The completion circles on the countdown page are the same size as the circles on the home prayer-event card.
+6. The five daily prayers show a future countdown in hours and minutes, the same way the voluntary prayers do.
+7. The clock’s prayer ring shows only the prayers available now and the next prayer. Prayers open at the same time share one dot, and that dot writes each name on its own line.
+
+Prayer Times Desktop v4.3.0
+===========================
+Built from v4.2.0. Prayer calculations stay on the selected method and madhhab.
+
+1. The home clock fills the left half of its card and still lifts on hover. Weather fills the right half: the reading, the details and the next hours use that width, and the group stays centred.
+2. Colour-theme names follow the language. Switching between English and Bangla rewrites that list, so it no longer stays in the previous language.
+3. The second ring is only a moving dot, the same kind of mark as the hour and minute tips. It has no trail.
+4. The settings control is a flat disc in the active theme. A gear opens Settings and becomes a house; the house returns home and becomes the gear.
+5. Temperatures in Bangla read °সে and °ফা. Saved readings stay in Celsius.
+6. The header mark is two rings and two hands. It and the location chip take their colour from the active theme. The taskbar icon is the same mark.
+7. The progress heading changes with the same refresh as the line under it, in English and in Bangla.
+8. The moon on a night-weather icon is drawn inside the icon, so it is no longer cropped.
+9. Rak‘ah ticks sit against the “more than 12” line. The empty band on the completion card, and on the same block elsewhere, is closed.
+
+Prayer Times Desktop v4.2.0
+===========================
+Built from v4.1.0. Prayer calculations stay on the selected method and madhhab.
+
+1. Planets (Venus, Mars, Jupiter, Saturn) and eclipse times come from the bundled JPL DE442S kernel when it has loaded. An eclipse card shows the local start, peak, end and how much of the sun or moon is covered. Weather sunrise and sunset use the same kernel so they match the rest of the app. The prayer-time engine is unchanged.
+2. Temperatures show °C or °F. The choice is saved. The cache stays in Celsius.
+3. Switching language refreshes the weather, the location line and the astrolabe at once. Bangla writes the country in its own name and the town in Bangla (Savar is সাভার).
+4. The second ring is a dot with a one-second trail, so a new minute no longer snaps from a full circle to nothing. Ring order, outer to inner: prayer, hour, minute, second.
+5. Preferred time on the countdown page and the clock page is a label, a countdown and the short explanation of that window. Home cards do not show a preferred-time countdown.
+6. The four corner readouts are gone. The live ring still shows those facts. Flipping the astrolabe mirrors the whole sky; lettering stays readable.
+7. The expanded astrolabe page keeps the logo on the left and the location on the right. The ring clock sits in a card the same size as the astrolabe card on the expanded clock page, with the next six hours of weather and no second copy of sunrise and sunset.
+8. While a prayer window is still open and not marked complete, its card keeps that window. It moves to the next occurrence only after the window ends or Mark Complete. Undo returns to the open window. Tahajjud, Witr and Qiyam that cross midnight are included.
+9. The header mark is a clock, and the same clock is the taskbar and task-view icon. The settings button is a gear. The location chip and the astrolabe and clock cards follow the active theme. Weekly review, completed-today and the kernel check wait until the browser is idle so the first screen appears sooner.
+10. Today's Progress picks a new line when the app is opened, minimised or closed to the tray. A reward still on screen is rewritten from the same dictionary.
+
+Prayer Times Desktop v4.1.0
+===========================
+Built from v4.0.0.
+
+1. Progress text: the v3.0.8 grammar engine is back with its logic unchanged (src/progress-lines.js restored), with wording
+   upgrades (one sentence per line, varied openings, the last opening remembered). 709,289 distinct English and
+   596,027 distinct Bangla progress lines.
+2. Reward grammar (new): src/reward-grammar.js + src/reward-virtues.js. Each line names the prayer just marked, then
+   one vetted virtue (46, from the Qur'an, Sahih al-Bukhari and Sahih Muslim; references kept in the source, not shown),
+   then an optional short closing. 920,630 English / 731,939 Bangla distinct lines (674,609 / 549,479 on ordinary days).
+   Deterministic choice, pinned across a language switch. A maxLen option gives shorter forms for narrow windows.
+3. Reward line: one accent line under the progress line (thin bar, small crescent, theme accent; no box, border or
+   gradient). Fitted to its width: a shorter line if it would need a third line, a slightly smaller size only if
+   nothing fits; in a narrow window the shortest line that fits is used; re-checked after layout, on resize and when
+   fonts load. The progress card keeps its height while the
+   line shows, so nothing below jumps.
+4. Clock (src/ring-clock.js): three even-width live rings (hour, minute, second) with glowing tips, marks at 12/3/6/9,
+   time, seconds, Gregorian and Hijri date in the centre. Rolling 12-hour prayer ring: now to now+12h, events at their
+   clock positions, fading behind the hour tip, next prayer highlighted; 5 prayers solid, 5 voluntary hollow
+   (Ishraq/Duha, Awwabin, Qiyam al-Layl, Tahajjud, Witr), forbidden times (sunrise, zawal, sunset) as red arcs; labels
+   placed without collisions. The digital time panel is removed; the clock takes half the card. Themed
+   (theme-contrast.js clockPalette, text >=4.5:1, marks >=3:1).
+5. Weather (src/weather.js): Open-Meteo (no key), saved coordinates. Temperature, condition, feels-like, humidity, wind,
+   rain chance, high/low, hourly strip. Refresh every 15 minutes and at once on online / wake / focus / visible /
+   location change. "Updated N min ago" ticks; Live/Forecast tag; offline uses the saved 7-day forecast, with no saved
+   forecast it says so. CSP connect-src adds https://api.open-meteo.com. EN and BN (Bangla digits), every theme.
+6. Expand: clicking the clock or the weather opens the whole panel with the old clock's glide and close: big clock and
+   full weather (24-hour strip, 7-day forecast, sunrise/sunset, UV, pressure, visibility, cloud cover, rain amount).
+7. Astrolabe (src/sky-instrument.js, src/planets.js): Sky display plate inside design 2's four outer rings (live arc
+   ring for sun/twilight/moon, 0-360 compass, 24-hour, ecliptic ticks without month names) plus the four round corner
+   readouts (Sun, Moon, Twilight, Moon age). Venus, Mars, Jupiter, Saturn (JPL Keplerian elements), constellation lines,
+   moon phase shape / lit % / rise-set / age, finer scales, hover information on every part (custom tooltip, kept inside
+   the window). Flip, Rotate, the large page and Esc/back kept; Flip and Rotate restyled. Themed in all 20 themes
+   (astroPalette: words >=4.5:1, marks >=3:1).
+8. Layout and borders: countdown-page cards (Preferred Time and the others) had "padding: inherit" (0) and now have
+   real padding; narrow week-day cells keep a small inner margin; small muted lines on the countdown page are darker in
+   light themes. New automated sweep (scripts/e2e-v410-sweep.mjs, check borderTouch in scripts/layout-checks.mjs).
+9. Version 4.1.0 / v৪.১.০ everywhere; older tests and e2e assertions changed only where v4.1.0 changes behaviour,
+   marked [changed in v4.1.0].
+
+
+Prayer Times Desktop v4.0.0
+===========================
+Built from v3.0.10 (v3.0.9 was not used).
+
+1. Dictionary: the v3.0.8 grammar (word bank, determine, featuresFor) is back, built from the live state:
+   the real next prayer, its time, window end, time left, rak'ahs, done counts, and the real date only for past days.
+   - 3,700 normalized-distinct progress sentences and 3,700 reward sentences in English, and the same again in Bangla.
+     Normalization keeps placeholders and removes digits, case and punctuation. A line that only swaps a prayer
+     name, or moves a placeholder, is not counted as distinct.
+   - Bangla has its own native word bank: Bangla digits, no Latin letters, genitive forms without "-এর", NFC.
+   - Progress covers: done, next prayer and time, open window, partial Sunnah/Nafl, ignored, recovered, all done, past days.
+   - The reward appears only after Mark Complete and names the exact prayer or event. markEventComplete and
+     completeOtherNafl now pass {kind, key, rakahs, recovered, other}, so the recovered and Other voluntary
+     rewards can be reached.
+   - Dhikr, the Qur'an 23:1 card and the voluntary quotes stay removed. The Settings reward toggle and the Blessed Reminder stay.
+   - Eid lines only on Eid, Tarawih only in Ramadan, Jumu'ah only on Fridays. No filler, no date tags, no
+     times or dates written into the sentence, no guilt, and no "ticked off".
+   - Picked by day of year and slot/state; no repeat within a day; no Date.now() seed.
+   - Removed: the padded v3.0.10 banks (src/dictionary) and the force_unique generator path.
+2. Faster boot: cities1000 is loaded with import() after the first paint (idle). The town line and the
+   City/Country search await the same ensureTowns() helper. The main index JS is 0.69 MB, without the TSV.
+   Time until the clock is filled (median of 5 runs, in-page): 1x CPU 185 ms (v3.0.10 514, v3.0.8 202);
+   4x CPU 802 ms (v3.0.10 1557, v3.0.8 805). The grammar (~60 KB) stays in the main bundle. The ephemeris
+   and Qur'an loading are unchanged.
+3. Version 4.0.0 (label v4.0.0 / v৪.০.০, export appVersion 4.0.0).
+4. Astrolabe readability in light themes (added during the build): plate lines, NOON/MIDNIGHT, horizon,
+   tropics, altitude/azimuth grid, twilight lines, star pointers, sun/moon paths, moon rim, ecliptic numerals
+   and the enlarged-view degree limb, numerals, cardinal points and star names now use navy / deep gold in
+   light themes. Measured minimum: marks 3.19:1, words 4.8:1 (before: down to 1.0:1). CSS only, scoped to
+   light themes; dark themes have identical computed styles to v3.0.10. Clock dial (12:1) and settings
+   button (15.5:1) were already readable and are unchanged. Checked by e2e-v400 section G.
+
+Prayer Times Desktop v3.0.10
+============================
+Built from v3.0.8 (v3.0.9 was not used).
+
+1. Countdown side-by-side cards keep their own height.
+2. Astrolabe and clock cards share equal width, height and dial size.
+3. Progress text uses a 3,700-line English dictionary and a 3,700-line Bangla dictionary.
+4. Reward text is improved (not removed): a dictionary line appears only after Mark Complete. The old dhikr, 23:1 card and voluntary quotes are gone. The Settings toggle and the Blessed Reminder stay.
+5. Home section cards show only the name, the time window and the time remaining. Clicking opens the existing details page.
+6. Other voluntary prayers stays under the cards, compact, with +2 rak‘ahs and Mark Complete.
+7. The “more than 12 rak‘ahs” box stays (Awwabin included), on one compact row.
+8. Offline place names come from GeoNames cities1000 (towns of 1,000 people or more), split and checksummed.
+9. Settings has City and Country fields that fill coordinates and the time zone offline. Maps and lat/long stay.
+10. Ivory porcelain & navy look for the astrolabe, clock and settings button. Astrolabe-ring logo for the app icon, favicon and in-app mark.
+11. Version 3.0.10.
+12. Polish sweep across sizes, languages, fonts and themes.
+
+Prayer Times Desktop v3.0.8
+Built on v3.0.7. English and Bangla throughout.
+
+- 1: home clock card: the analog dial is sized to its own card (container width) in normal and compact layout at every width, so the time and date column keeps its room and words never split ("Novembe r"). Checked at 420-2560px, EN and BN.
+- 2: prayer event cards (home and the countdown page's "Completion & recording"): all circles in one row; Ignore and Mark Complete below them, right-aligned, Ignore to the left. 520px and below keeps the full-width stacked buttons.
+- 3: Prayer record (Daily record) cards: equal heights in each row on wide windows; status lines at the bottom of each card; Undo in the bottom-right corner.
+- 4: astrolabe position line in sentence case with U+2212 minus ("Sun −78° · Az 279° · Moon 8° · 67% · Waning gibbous · Noon 11:47"), letter-spacing 0, no uppercase transform, the app font. All 21 bundled font families load (checked in the browser).
+- 5: recovery: a Sunnah, Nafl or voluntary tick (and Other voluntary rak'ahs) on a recovery card is written to the history at once, marked late ("recorded after its time"); Mark Complete closes the card; cancelling a recovery keeps what was already recorded. Today's recorded Fard can also get its Sunnah/Nafl through recovery.
+- 6: public/ephemeris/de442s.bsp split into part1/de442s.bsp.001 and part2/de442s.bsp.002 (16,350,720 bytes each). The app fetches both (same origin only), checks each length, joins them and checks the SHA-256 (54d97562a5b094d298b1b8eafa5a2e17e3e010ce85e1a366d07f003ad159323c) before parsing; a unit test checks every file < 25 MB and every folder < 99 files.
+- 7: version 3.0.8 (label v3.0.8 / v৩.০.৮); CHANGELOG, README, CHECKLIST-v3.0.8.md, TEST-RESULTS.md.
+- 8: Ignore plays the tick sound reversed (rendered offline and played backwards), only when sounds are on.
+- 9: polish sweep (scripts/e2e-v308.mjs section S with scripts/layout-checks.mjs: horizontal overflow, text past or clipped by its card, words split across lines, controls outside their card, text contrast measured from pixels). Fixed:
+  - home: below 760px Today's progress was squeezed into a ~50px column beside Next event (a more specific v2 rule kept two columns); it now stacks.
+  - countdown page at ~768px and phones: five circles were wider than the card and the first and last were cut; circles now shrink to their share of the row.
+  - Settings below 600px: time-adjustment names and backup buttons split words letter by letter; names no longer wrap, two columns, buttons wrap onto a second row.
+  - clock page: a passed preferred window showed its range at countdown size (two huge lines; Bangla split a time "১৩:০ / ৭"); now one size down, never split.
+  - clock page at 700px and below: the astrolabe strip had a fixed height and the Bangla heading rose above it; it now grows with its text.
+  - light themes: the gold "preferred" text (#c6a15b) was 2.3:1 on white; light themes use their deeper gold (--gold, about 3.5:1).
+  - clock page, compact layout at 1440px: the preferred countdown wrapped ("00:07:3 / 7"); it never wraps now and is capped by its box.
+  - light themes: active Preferred-time tab (2.6:1 on Linen, Sky Lilac) now white text; "Reset local data" now a deeper red; the small gold live time on the astrolabe page and the prayer guidance line under the references (2.98:1 on Ivory) now darker. Contrast measured from pixels.
+  - week strip at 420px: "Dhuhr/Jumu'a h" now breaks only after the slash; astrolabe page fact lists at 2560 compact: "Phas / e" labels keep their word.
+  - circle labels keep a rak'ah count with its word ("2 Jumu'ah", "৪ রাকাত").
+  - Prayer record: past days said "TODAY" on the total; Bangla situational counts used English digits and "occasion(s)"; "rak'ahs performed" used a straight apostrophe.
+
+Prayer Times Desktop v3.0.7
+Built on v3.0.6. English and Bangla throughout.
+
+- A: "Ignore" / "উপেক্ষা করুন" on every prayer event card (Fard and voluntary, home, Record previous prayer, the countdown page and the clock page), to the left of Mark Complete. It hides that card until the event's time ends, records nothing and counts nothing. Saved as record.ignored['kind:key'] = true (never closed); survives a restart; backup export, replace and merge keep it. An ignored card leaves a one-line "Ignored: …" / "উপেক্ষা করা হয়েছে: …" note with "Undo" / "ফিরিয়ে আনুন". An ignored event also stays out of Record previous prayer.
+- B: Prayer Completion Recovery needs only the one Fard just before now to be recorded (was two): "The Fard prayer just before it must already be recorded." / "ঠিক আগের ফরজ নামাজটি আগে থেকে রেকর্ড থাকতে হবে।"
+- C: the location pill shows a second line "near Savar, BD" / "Savar, BD-এর কাছে" from the bundled GeoNames cities15000 list (CC BY 4.0; 34,253 places trimmed to name, country, coordinates and population in src/geo/towns15000.js, 1,165,849 bytes). The most populous place within 10 km is chosen, else the nearest place (up to 50 km); none found: coordinates only. Offline; CSP unchanged; town names stay in English in Bangla mode. Attribution in About and LICENSES.
+- D: fixed a crash on the clock page during Zawal, sunrise and before-sunset (paused.end is a number, not a Date): the clock page shows its status, countdown and cards and the glide runs.
+- E: the home astrolabe enlarges on hover like the clock (scale 1.025 and a shadow, same transition), not while rotating or turning. The big astrolabe page is unchanged.
+- F: progress ring as the approved mockup: same radii; widths Fard 11, Sunnah 11, Nafl 11, Voluntary 13, Seasonal 11; exact arcs with square ends and 9° gaps, a full ring is one circle; no ring shadows, glows or sweep/close animations; the figure is rebuilt only when the day or the ticks change. Stripes tile 18 at 45°, 7-unit #141414 on #B3122E. Dark: Fard #F7F4EC, Sunnah #1E8E5A, Nafl #141414 with a thin light edge, Seasonal #E8A33D. Light themes: Fard #2F6BD8, Nafl without edge, Seasonal #D98B1C. The five-Fard disc is blue on light themes and white on dark themes.
+- G: the automatic "Record previous prayer" / "আগের নামাজ রেকর্ড করুন" section is back (the v3.0.3 rule: a prayer whose time ended unrecorded, until its record window closes). Recovery (rule B) now also covers voluntary prayers, the Sunnah/Nafl parts of a recorded Fard and "Other voluntary prayers" of a sealed day: Settings opens the item on its normal card under Record previous prayer (circles / +2 rak'ahs, then Mark Complete), marked "recorded after its time". The Fard path is unchanged.
+- H: the clock page glide plays smoothly, including during forbidden times (fixed by D); the analog hands are drawn on their own overlaid layers rotated by a CSS transform (will-change: transform). The look is unchanged.
+- I: in Bangla, each digit of the live clock and every countdown sits in a fixed-width cell sized for the current font (০–৯ measured once per font change into --dg-w), so the numbers no longer shift. English unchanged.
+- J: version 3.0.7 (label v3.0.7 / v৩.০.৭).
+
+Prayer Times Desktop v3.0.6
+Built on v3.0.5. English and Bangla throughout.
+
+- A: "Mark as read" / "পড়েছি" under the A Blessed Reminder passage (beside Read more / Full section / Today's portion). Only this button counts a passage as read. Then "Read ✓" / "পড়া হয়েছে ✓" and the next unread passage; all read: "Today's portion read ✓" / "আজকের অংশ পড়া শেষ ✓".
+- B: every passage in Today's portion has Mark as read or "Undo read" / "পড়া চিহ্ন সরান"; undo affects only that passage.
+- C: "N of M passages read today" counts confirmed passages only; M includes featured passages. The old automatic counts (key prayer-times-blessed-reading) are cleared.
+- D: lunar-year plan (src/reading-plan.js): 2,739 passages / 6,236 verses in mushaf order over the Hijri year (354 or 355 days), breaks only between passages, day d ends at the passage boundary nearest d x 6,236 / days verses; 354 days: 14-23 verses and 3-15 passages a day (average 17.6 and 7.7); 355 days: 13-21 verses and 2-15 passages. Deterministic. Juz' label = juz' of today's passages.
+- E: featured passages with sources: 9 Dhul Hijjah 5:3-4 (Bukhari 45, Muslim 3017); 17 Ramadan 8:41-44 (Badr; Ibn Ishaq; labelled approximate); 27 Ramadan 96:1-5 (labelled commonly held; Bukhari 3, Muslim 762). Shown first with a one-line note; plan unchanged; read mark shared with the same passage.
+- F: read marks per passage per Hijri year (key prayer-times-reading-plan, one bit per passage); today's portion never grows; "X passages behind this year" lists earlier unread passages oldest first; a new year starts a fresh plan, older years kept (Settings shows a line per year); backup export, replace and merge carry them (backup key "reading").
+- G: reading day = civil date at midnight in the time zone of the saved location (offline lookup, @photostructure/tz-lookup 11.8.0, CC0).
+- H: Hijri date by location from moon-sighting 1.2.0 (MIT, Aric Camarata) with the Odeh criterion (zones A-C = visible by eye or optical aid): crescent visible on the evening of the 29th -> month starts at that sunset, else 30 days; one chain per location from Muharram 1440. Day still changes at Maghrib; -2..+2 adjustment on top; label "Predicted by crescent visibility" / "নতুন চাঁদ দেখা যাওয়ার পূর্বাভাস অনুযায়ী". Fallback to Umm al-Qura (no label) without a location, beyond the polar circles (|latitude| > 66.56, where some days have no sunset and the chain drifts away from the moon) or outside 1440 AH-2150 CE. The polar limit is stated in Settings > About in English and Bangla.
+- I: offline only. The library is bundled as src/vendor/moon-sighting.js generated by scripts/vendor-libs.mjs with its telemetry ping and kernel-download code removed; the only network call in the app is reading its own bundled kernel file (same origin).
+- J: privacy text unchanged; moon-sighting MIT licence, DE442S notice and tz-lookup CC0 added to LICENSES, About and src/vendor/LICENSES-v3.0.6.txt.
+- K: version 3.0.6 (label v3.0.6 / v৩.০.৬).
+- L: JPL DE442S kernel bundled at public/ephemeris/de442s.bsp (32,701,440 bytes, MD5 cc49327e06088124c0e39d8dde9f0b58 as published by NAIF; the file was downloaded from a public mirror because naif.jpl.nasa.gov did not connect from the build machine, and its MD5 was checked against NAIF's own aa_checksums.txt). The first screen is drawn at once (prayer times, clock and countdown) with the Umm al-Qura date and the approximate sun and moon positions; the kernel is then read in the background from the app's own files. If that read fails or has not finished in 15 s the fallback stays; if the file still finishes later, the Hijri date and the sun and moon switch to the precise values.
+- M: astrolabe and Sun/Moon cards use DE442S positions, phase, illumination, moonrise/moonset, heights and directions (src/moon-engine.js); astrolabe files and look unchanged.
+- The “I no internet” unit test now walks and compares source paths with Node’s path module, so it passes on Windows as well as Linux. App code unchanged.
+- Startup: the first screen is no longer held for the 32 MB kernel. The clock and prayer times appear at once; the Hijri date and the sun and moon positions switch to the precise values when the file has been read.
+
+Prayer Times Desktop v3.0.5
+Built on v3.0.4. English and Bangla throughout.
+
+- 1: one "Font" dropdown (Settings > Appearance) with all 20 fonts (10 English, 10 Bangla) plus System default, grouped English / Bangla, labels in EN and BN. The chosen font draws all text it can; Bangla text with an English font falls back to Hind Siliguri (note in Settings, EN/BN). Saved settings migrate (Bangla: old Bangla choice; English: old English choice, or the Bangla font if the English one was System default; removed fonts as before). New setting key `font`; backups carry it, older backups (uiFont/enFont) are converted.
+- 2: tick chronology on every Fard prayer card (home, countdown page, Revise previous prayer): skipping allowed, but an empty circle with a later circle ticked is locked (disabled, aria-disabled, dimmed) until the later ones are unticked. A selected circle can always be unticked while open. Mark Complete unchanged; older records load unchanged.
+- 3: Qiyam al-Layl split: Qiyam card rak'ahs saved before Tahajjud start = "other"; from Tahajjud start until Fajr = Tahajjud; Witr card = Witr; total = Tahajjud + Witr + other. Stored per record as qiyamPart (older records use their saved time). Card summary, Prayer record, progress ring flags and weekly stats use it; totals count each rak'ah once; backup and merge carry it.
+- 4: version 3.0.5 (label v3.0.5 / v৩.০.৫).
+
+Prayer Times Desktop v3.0.4
+Built on v3.0.3. English and Bangla throughout.
+
+- A: every clock and countdown number uses the app font (home clock card, expanded clock page, top-bar clock including the astrolabe page, every countdown); Optima/Palatino removed; tabular digits and sizes unchanged.
+- B: English fonts 10 + System default (added Lato, Nunito, Source Sans 3, IBM Plex Sans, Lora; SIL OFL 1.1). Bangla trimmed to 10 + System default (removed Baloo Da 2, Atma, Mina, Galada: files, font-face rules, licence and About entries); a saved removed choice loads as Hind Siliguri. All fonts credited in LICENSES and About.
+- C: ticks only select (tick sound); Mark Complete records, with the completion sound and reward. Selections are kept in their own storage key ('prayer-times-pending'), survive a reload and never count. Other voluntary prayers: unsaved "+2 rak'ahs" count, own Mark Complete, timed entries that can only be lowered (circles 2-12 or "Enter the total" over 12; 0 removes), locked by the record window of the Fard period they were saved in.
+- D: Prayer record: one card per Fard prayer (Sunnah, Fard, Nafl) with one Undo for the whole prayer; voluntary prayers keep one card and one Undo each.
+- E/F: "Revise previous prayer" / "আগের নামাজ সংশোধন করুন" (only after Undo, only that prayer, until its record window closes; marked "recorded after its time") replaces the automatic "Record previous prayer"; no card appears on its own when a time ends. Prayer Completion Recovery unchanged.
+- G: all prayer cards flow in one wrapping row set that fills every row (wide, medium, narrow; EN and BN).
+- J: the theme picker lists all dark themes, then all light themes.
+- K: on the countdown page, Mark Complete records the prayer and the completion card (verse, rak'ahs, circles, Mark Complete) leaves; Prayer countdown and Event timing close the gap. Undo while the time is open brings it back.
+- L: clicking the astrolabe or the clock opens its page with the glide from every page (home at any scroll position, countdown, Settings, Prayer record, prayer page, clock <-> astrolabe page), and back. Reduced motion respected.
+- I: unused code removed (functions, imports, CSS rules, translation strings, scripts, two unused images); no change in behaviour or look.
+- Version 3.0.4 (label v3.0.4 / v৩.০.৪).
+
+Prayer Times Desktop v3.0.3
+Built on v3.0.2. English and Bangla throughout.
+
+- Mark Complete on "Record previous prayer" cards (Fard and voluntary): same completion flow as the home event card; records made this way are marked "recorded after its time" / "সময়ের পরে রেকর্ড".
+- Undo in the daily record re-opens that one prayer's card only (normal heading while open, Record previous prayer after).
+- Late voluntary cards stay while partly ticked or unticked, until the existing record-window lock.
+- Passages rebalanced: 2,739 (1 verse 679, 2 verses 1,176, 3 verses 538, 4 verses 259, 5-10 verses 87, over 10: none). Never across a juz'; never mid-sentence except four long list sentences cut at an "And …" item (23:8, 53:44, 70:27, 81:5) to keep every passage at 10 verses or fewer. 736 split points hand-checked.
+- Long verses (232 over 350 characters): preview + Read more, never cut in the data.
+- Hijri date adjustment (-2..+2 days) in Settings; shifts every Hijri date and the day's juz'; prayer times unchanged.
+- Backup includes blessedProgress and hijriAdjust (older backups import with defaults).
+- Version 3.0.3 (label v3.0.3 / v৩.০.৩).
+
+Prayer Times Desktop v3.0.2
+Built on v3.0.1. English and Bangla throughout.
+
+- Countdown digits everywhere use the app font (both pickers); tabular-nums and sizes unchanged.
+- Bornomala (SIL OFL 1.0, © Codepotro) bundled, replacing its stand-in Lohit Bengali (saved 'lohit' loads as Bornomala). Li Ador Noirrit re-checked: Lipighor's licence forbids distribution, so SolaimanLipi stays. AdorshoLipi stays.
+- Unused "Revise event record" strings and code removed (old revise data still loads).
+- "Record completion" removed from Fard and voluntary description cards. Mark Complete unchanged.
+- "Record previous prayer" / "আগের নামাজ রেকর্ড করুন": an ended prayer with unticked parts keeps its card until the record-window lock; ticks there are saved and marked "recorded after its time" / "সময়ের পরে রেকর্ড" in the daily record. Unticking in the daily record brings the circle back.
+- Qiyam al-Layl umbrella breakdown (Tahajjud, Witr, other). Running-total circle labels (Witr 1–11 odd; others 2–12 even). Each rak‘ah counts once.
+- A Blessed Reminder: Arabic removed (data 4.2 MB → 3.0 MB). 2,661 passages from the 556 Tanzil ruku' (CC BY 3.0), split at build time (scripts/build-passages.mjs), never across a juz'. One juz' per Hijri day (29-day month: juz' 29 and 30 on day 29). Subject line per section (EN/BN), themes, moments (gratitude, friday, dawn), per-day read bitset, Today's portion, Full section, progress line with a Settings switch, "This month: N of 30 parts".
+- Version 3.0.2 (label v3.0.2 / v৩.০.২).
+
+Prayer Times Desktop v3.0.1
+Built on v2.5.3. English and Bangla throughout.
+
+- Countdown page: clipped quote mark and rak‘ah note fixed; Mark Complete added to the right of the completion circles (wraps below when narrow).
+- Friday Fard is two mutually exclusive circles, 2 Jumu’ah and 4 Dhuhr, recording 2 or 4 rak‘ahs. Legacy Friday records still load and count as one Fard.
+- Soft WebAudio tick on tick, untick and Mark Complete; Tick sound switch, default on, respects mute. No sound on locked clicks.
+- Revise event record tab and its confirm flow removed. Ticks still save immediately; leftover revise flags still load.
+- Time-left countdown uses the live-clock font (tabular-nums).
+- Preferred reminders accept 0 minutes for “has begun” and “has ended”.
+- “Reflection of time” renamed “A Blessed Reminder”. Whole Qur’an bundled offline; tagged verse when the moment fits, otherwise a sequential walk from 1:1 to 114:6 with a remembered cursor, Read more on long verses, and the surah name and verse number. Sources and licences: see LICENSES.
+- Ten new themes. English font picker (system default + Inter, Manrope, Outfit, Plus Jakarta Sans, Fraunces, all OFL). Five added Bangla fonts: Kalpurush (OFL), Siyam Rupali (GPL), SolaimanLipi (OFL, substitute for Li Ador Noirrit), Lohit Bengali (OFL, substitute for Bornomala), AdorshoLipi (GPL, substitute for Noto Sans Bengali UI).
+- Tiny version label, bottom right: v3.0.1 / v৩.০.১.
+- Version 3.0.1.
+
+Prayer Times Desktop v2.5.3
+Built on v2.4.0. English and Bangla throughout.
+
+- Astrolabe: the 24-hour local solar scale sits in its own band between the degree limb and the stereographic tympan. The plate is clipped so the horizon and coordinate grid no longer cross the hour numerals.
+- During sunrise, Zawal, or the interval before sunset, the clock page’s main countdown counts the prohibited time, not the prayer that happens to still be open.
+- Qur’an 23:1 (Al-Mu’minun) still marks completing all five Fard. It now appears in its own gold-and-silver card, then leaves. Settings has a separate “All five Fard verse” timer (default 12 seconds), apart from Reward seconds.
+- Home cards for the five prayers show the Fard circle in performance order with Sunnah and Nafl, the same way the completion record does. Mark Complete stays. Cards size to their content and wrap into leftover space.
+- Voluntary home cards keep their own rak‘ah circles (that is how a count is recorded). They do not gain a Fard circle. Sunnah Rawatib still has no separate start time.
+- Reminder boxes have a small inset so the label is not flush with the border.
+- A prayer title opens a page of the Qur’an and hadith already stored for that prayer. Nothing new is invented; the page stops when the stored passages do.
+- Preferred-time countdown and its note are larger on the clock page and on the event countdown.
+- “Remind me before a prayer begins” now includes voluntary prayers that have their own start: Ishraq/Duha, Awwabin, Qiyam, Tahajjud, Witr, and, on the days they occur, Tarawih and Eid. Rawatib is not listed.
+- The daily record opens with a short gold-and-silver card of the rak‘ahs recorded that day.
+- Version 2.5.3.
+
+Prayer Times Desktop v2.4.0
+Built on v2.3.0. English and Bangla throughout.
+
+- Tray hover: no title line. Available events show time left, then the next event and its countdown (hours and minutes, or minutes only in the last hour), in 127 characters or fewer, with Bangla digits in Bangla mode.
+- Rotate and Flip use the same smooth brushed-silver ring as the settings crown.
+- Voluntary ticks fill in order; later circles are locked and dimmed, and only the last ticked circle can be unticked. Saved gaps are packed from the left, keeping the total rak‘ahs.
+- Witr shows odd totals 1, 3, 5, 7, 9 and 11. A “More than 11?” box accepts 13, 15, 17 and up. Old 2+1 records become 3.
+- Other voluntary “More than 12?” boxes accept 14, 16, 18 and up. Invalid input gets a bilingual hint naming the nearest valid numbers. Bangla digits are accepted.
+- The old milestone reward engine and the per-prayer verse or hadith on voluntary Mark Complete are replaced by one phrase per tick, for the highest-ranked kind recorded (Fard, then Sunnah, then Nafl, then Voluntary): La ilaha illallah, Allahu Akbar, Alhamdulillah or SubhanAllah, each with Arabic, pronunciation and meaning. One “Reward seconds” setting (default 8) and a “Show reward text” switch.
+- Once all five Fard are done, the progress disc shows Qur’an 23:1 (قَدْ أَفْلَحَ الْمُؤْمِنُونَ) in Ruqaa, even if nothing else is recorded. Pronunciation, meaning and reference sit in the caption.
+- The progress circle is centred in the left third of Today’s progress; the text and legend stay in the other two-thirds.
+- The progress line now reacts to voluntary prayers (for example “Qiyam done, 6 rak‘ahs.”), the summary shows a Voluntary rak‘ah count instead of “out of 5”, and a few awkward templates were reworded.
+- Fonts and dead-code cleanup are deferred to v2.5.0.
+- Version 2.4.0.
+
+Prayer Times Desktop v2.3.0
+- New logo (option B): gold crescent and star over astrolabe rete rings in the silver ring with ticks and dark enamel face; header, favicon, window icon and the full Tauri icon set (PNGs and ICO).
+- Tick sizes by rank, relative to Mark Complete (100%): Fard 90%, Sunnah 80%, Nafl / optional sunnah / voluntary sets 70%, on the home prayer cards and the countdown page. The Nafl light edge is now inside the circle.
+- Settings crown: smooth brushed-silver edge instead of many tiny knurl teeth (same size, position, gear and hover turn).
+- Bangla tooltips and aria-labels for Rotate and Flip (live language switch, home and astrolabe page, on/off and flipped wording); "Astrolabe controls" translated.
+- Version 2.3.0.
+
+Prayer Times Desktop v2.2.0
+- Prayer countdown page: the countdown is a full-width horizontal panel; with no preferred-time card the information card is centred under it (all events). Stacks below about 900 px.
+- Astrolabe: crisper at every scale (hairlines floored to device pixels, smallest text raised to about 6.4 px, geometric-precision rendering, no pinned GPU layer). Same size and design.
+- Rotate astrolabe button: rotation is locked until it is switched on (not saved; the angle is). Rotate and Flip are a matched premium pair, now inside the home panel with at least 16 px clearance.
+- New logo (silver ring with ticks, enamel face, gold mihrab and crescent) in the header, favicon and the Tauri icon set.
+- Coordinates plate (engraved compass, "23.8103° N  90.4125° E", place name, opens location settings) and a knurled settings crown.
+- The UI no longer scales down when several prayer events are available; the page scrolls instead.
+- Version 2.2.0.
+
+Prayer Times Desktop v2.1.1
+- Forbidden times (sunrise, Zawal, before sunset) are now a calm "pause" card instead of a violet alert: the same dark steel finish as the other cards with a thin muted amber edge and no icon. A small label ("Pause · Zawal"), the headline "Prayer resumes at 11:48", the time range, an inner countdown card styled like Next Event, a thin progress bar that fills as the window passes, and a "Next: Dhuhr · 11:48" line. English and Bangla; text wraps at every size.
+- Astrolabe: a plain click (no drag) opens a large astrolabe page with a smooth move, like the clock; dragging still rotates and never opens it (a double-click still resets and waits 0.26 s so it is not mistaken for a click). The live clock moves into the top bar. Everything the small instrument used to print is shown once in cards: sun height and direction, moon position, phase and illumination, the three pause windows, current and next prayer, coordinates (with local sidereal time) and the instrument controls. Back returns home.
+- Enlarged astrolabe detail (only when the instrument is at least about 330 px wide): 1-degree limb scale with degree numerals, five-minute hour marks, finer altitude and azimuth divisions with numerals and cardinal points, engine-turned plate hairlines, 1-degree ecliptic divisions, engraved rete and named star pointers that stay upright. English and Bangla text only.
+- Coin flip: a machined flip button on the astrolabe (home and expanded page) turns it over in a 3D coin-toss animation to a mirrored view (printed words stay readable, dragging follows the hand). Flip and rotation are independent: Home / double-click resets rotation only. Both are saved and restored after a restart.
+- Rewards: the phrase and the voluntary reward text were drawn inside the small progress disc and were squeezed until they overlapped and were clipped; Fard phrases also never cleared when their time ran out. They now appear in a readable reward panel beside the disc (a voluntary prayer shows its own reward text), and every reward repaints itself away exactly when its recognition time ends. The disc keeps showing the count and the Alhamdulillah mark.
+- Version 2.1.1.
+
+Prayer Times Desktop v2.1.0
+- Astrolabe redrawn as a German precision-watch instrument (steel case, knurled bezel, blued rete, gold sun, lit-phase moon). Real sun and moon positions and apparent-size ratio, visible sidereal motion. English/Bangla text and numerals only. The whole instrument turns with the mouse like a vault dial (1:1 drag, fine grip near the rim, Shift/Alt/right-button fine mode, momentum with smooth deceleration, wheel and arrow keys, double-click to reset).
+- Main clock redrawn as a Swiss-watch face; clicking it opens a smooth expanded clock page (astrolabe in the top bar, still rotatable; status, next prayer, countdown, preferred time, timings; Back button).
+- Text-safe layout: cards flex, text wraps, no overlap or clipping, minimum readable sizes; the page scales down only to 70 % and scrolls beyond that.
+- Fard, Sunnah, Nafl and voluntary ticks are 80 % of the Mark Complete button.
+- Voluntary events: Mark Complete + six two-rak‘ah ticks, validated input for more than 12 rak‘ahs; old rak‘ah-set controls removed.
+- Responsive countdown cards in Available Now and Next.
+- Voluntary reward texts (English/Bangla) and Settings > Recognition > seconds per voluntary prayer (Fard unchanged).
+- Two preferred-time reminders (before begins / before ends) in Settings > Desktop behaviour, with two tabs.
+- Calculation profile always expanded; consistent settings spacing; Bangla for every new string; version 2.1.0.
+
+Prayer Times Desktop v2.0.1
+- Bangla: every string now follows the language switch. Fixed leftovers in the keyboard-shortcut dialog, the Mark Complete button, toasts, reminder selects and labels, the countdown line, the time-zone line (now "বাংলাদেশ সময়" style) and the astrolabe star tooltips. Bengali digits everywhere, and no letter-spacing on Bangla text (it broke conjuncts such as "আসট্রোলেব").
+- Cards: Qur’an first, hadith only when no verse exists, then other notes. Added verified verses for Duha, Tarawih, Eid, Witr, Rawatib, Tahiyyat al-Masjid, Istikhara, eclipse, rain and voluntary nafl. The five Daily prayers notes are Qur’anic for every school.
+- Astrolabe: redrawn as a planispheric astrolabe in traditional orientation: mater with throne and shackle, 360 degree limb, 24-hour solar scale, plate with tropics, equator, almucantars, azimuths, horizon and twilight lines, and a rotating rete with ecliptic band, twelve signs, star pointers and an alidade pointing at the sun. The rete turns with real sidereal time; the sun and moon sit at their true declination and hour angle and are drawn at their true apparent-size ratio.
+- Panel: astrolabe 60 % | clock 40 % in one row. Both cards have the same height, which follows the window (viewport-relative), and the clock face is never larger than the astrolabe. Labels sit only above and below the instrument.
+- Main clock: modern analog face with brass bezel, numerals, a second hand that glides every frame, the local time and the full Gregorian and Hijri date inside the same card.
+- Top bar: one row. Icon and app name at the far left; the location card at the far right reads exactly "coordinates: (lat, lon)" (Bangla: "স্থানাঙ্ক: (...)"). New astrolabe + mihrab icon for the header, favicon, tray and Windows icons.
+- Mark Complete: a square, smoothly rounded button directly under the main tick of every available event. The white tick only records. Mark Complete records the main tick, leaves untouched sub-ticks as they are, closes the card and the next card slides into its place.
+- Undo prayer: removed from every homepage card (including the voluntary card). Clicking a day in Weekly Prayer Progress opens that day; every recorded card there has Undo prayer at the bottom right, same shape in the opposite colours.
+- Voluntary: the undo-rak‘ah / 0-nafl strip is gone; the sixth card (Other voluntary, +2 rak‘ahs) completes the grid and only adds rak‘ahs. Sets show in the running event card and in the Undo prayer edit, not in Additional worship. Legend says "Voluntary".
+- Reward: the recognition phrases (Shukran Lillah ... Allahu Akbar) and Alhamdulillah were squeezed to unreadable sizes by the compact layout (disc 3.4 rem, 0.4 rem text). The disc is back to its original 8.25 rem maximum and its text scales with the disc. Phrases, thresholds and Good Job / Great Job logic are unchanged and Bangla works.
+- No-scroll opening view: title, location, astrolabe + clock, available events, next event and today’s progress fit the window height. Sizes follow the viewport; if many events are open, the page scales itself down as a last resort (checked at 1920x1080 to 420x700).
+
+Prayer Times Desktop v1.9.1
+- Bangla now covers the new controls and no longer rewrites unmatched English with a blunt word swap.
+- Prayer cards show a Qur’an verse first when one exists, and a hadith only when that prayer has no Qur’an.
+- The astrolabe is a circular planispheric instrument (limb, throne, almucantars, azimuth, ecliptic and bright stars). The sun is slightly larger than the moon and both glide in real time.
+- The main clock sits to the right of the astrolabe as a modern analog face and still opens the time page.
+- Available events gained Mark prayer event complete under the main tick. It records every part, closes the card, and the layout closes up around the next event.
+- Recognition phrases and Alhamdulillah are visible in the progress disc again.
+- The home fold (title, location, instruments, available events, next event, today’s progress) fits without scrolling.
+- Undo prayer left the homepage cards. A weekly day page puts Undo prayer at the bottom right of every recorded event.
+
+Prayer Times Desktop v1.8.1
+- Fixed the preferred period under the main-clock countdown so it stays visible and ticks while the window is ahead, open, or already passed.
+- Replaced the linear sky with a stereographic astrolabe: equal sun and moon jewels, real hour angle and declination, and a slight spring so the bodies keep momentum.
+- Restored the Alhamdulillah reward in the progress disc and on the progress line.
+- Renamed daily reflection to Reflection of time. It changes with the progress line and uses Qur’an lines only.
+- Removed the custom Windows title strip and restored native window decorations.
+- Replaced situational prayer cards with Other voluntary prayers: unlimited +2 rak‘ahs, a half-second gold glow, and Undo prayer. Legacy situational records remain in history.
+- Bangla covers the new controls, preferred-period states, astrolabe heading and reward line.
+
+Prayer Times Desktop v1.7.1
+- Removed the transparent decorative circle from the Next Event card.
+- Added a compact frameless Windows title strip with minimize, maximize/restore and close controls, reducing unused space above the app header.
+- Expanded situational prayer cards with Wudu prayer, solar/lunar eclipse prayer, rain prayer, funeral prayer and general voluntary prayer.
+- Replaced one-time situational checkboxes with persistent per-day repeatable rak'ah-set records; each pair click records two rak'ahs and an occasion count.
+- Added selectable 2–12 rak'ah sets for eclipse prayers and an even-number custom count for unlimited general voluntary prayer.
+- Added 500 ms in-card completion feedback and a 500 ms gold border glow.
+- Weekly records and daily summaries now display situational rak'ah totals and occurrence counts.
+- Preserved legacy situational records and added count-map migration/backup merge support.
+- Added bilingual guidance and school-specific source handling; Ja'fari references are not populated with Sunni narrations where no verified Ja'fari citation is present.
